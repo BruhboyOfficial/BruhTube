@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BruhTube - BruhboyOfficial/BruhTube (2012 Classic)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    /* =====================================================================
+       CLASSIC 2012 YOUTUBE "COSMIC PANDA" DESIGN TOKENS & STYLES
+       ===================================================================== */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, Helvetica, "Segoe UI", sans-serif;
+      background-color: #EBEBEB;
+      color: #333333;
+      margin: 0;
+      padding: 0;
+      font-size: 13px;
+      line-height: 1.4;
+      overflow-x: hidden;
+    }
+
+    /* Classic 2012 Gradient Buttons */
+    .yt-btn {
+      background: linear-gradient(to bottom, #FFFFFF 0%, #E0E0E0 100%);
+      border: 1px solid #CCCCCC;
+      border-bottom-color: #AAAAAA;
+      border-radius: 3px;
+      color: #333333;
+      font-weight: bold;
+      font-size: 11px;
+      padding: 5px 10px;
+      cursor: pointer;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.5) inset, 0 1px 1px rgba(0, 0, 0, 0.08);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.1s ease, border-color 0.1s ease;
+      user-select: none;
+    }
+
+    .yt-btn:hover {
+      background: linear-gradient(to bottom, #FFFFFF 0%, #D5D5D5 100%);
+      border-color: #999999;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+    }
+
+    .yt-btn:active,
+    .yt-btn.active {
+      background: linear-gradient(to bottom, #CCCCCC 0%, #E5E5E5 100%);
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.25);
+      border-color: #888888;
+    }
+
+    /* Classic 2012 Blue Action Button */
+    .yt-btn-primary {
+      background: linear-gradient(to bottom, #4D90FE 0%, #357AE8 100%);
+      border: 1px solid #3079ED;
+      border-radius: 3px;
+      color: #FFFFFF;
+      font-weight: bold;
+      font-size: 11px;
+      padding: 6px 12px;
+      cursor: pointer;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.25) inset;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .yt-btn-primary:hover {
+      background: linear-gradient(to bottom, #4D90FE 0%, #2A65C8 100%);
+      border-color: #2F5BB7;
+    }
+
+    /* Classic 2012 Red Subscribe Button */
+    .yt-btn-subscribe {
+      background: linear-gradient(to bottom, #E62117 0%, #B31217 100%);
+      border: 1px solid #990D12;
+      border-radius: 3px;
+      color: #FFFFFF;
+      font-weight: bold;
+      font-size: 11px;
+      padding: 6px 12px;
+      cursor: pointer;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.3) inset, 0 1px 1px rgba(0, 0, 0, 0.15);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .yt-btn-subscribe:hover {
+      background: linear-gradient(to bottom, #F0281E 0%, #C41419 100%);
+    }
+
+    .yt-btn-subscribed {
+      background: linear-gradient(to bottom, #F8F8F8 0%, #DDDDDD 100%);
+      border: 1px solid #BBBBBB;
+      border-radius: 3px;
+      color: #555555;
+      font-weight: bold;
+      font-size: 11px;
+      padding: 6px 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Classic 2012 Glossy Red Badge Logo */
+    .tube-badge {
+      background: linear-gradient(to bottom, #EE2822 0%, #B70D09 100%);
+      color: #FFFFFF;
+      padding: 2px 6px 3px 6px;
+      border-radius: 5px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 1px 1px rgba(0, 0, 0, 0.25);
+      display: inline-block;
+      margin-left: 1px;
+    }
+
+    /* Classic 2012 Top Masthead */
+    .yt-masthead {
+      background: linear-gradient(to bottom, #FFFFFF 0%, #F1F1F1 100%);
+      border-bottom: 1px solid #CCCCCC;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    }
+
+    /* Classic 2012 Search Box */
+    .yt-search-input {
+      border: 1px solid #CCCCCC;
+      border-right: none;
+      border-top-left-radius: 2px;
+      border-bottom-left-radius: 2px;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1);
+      padding: 5px 8px;
+      font-size: 13px;
+      outline: none;
+      background: #FFFFFF;
+    }
+
+    .yt-search-input:focus {
+      border-color: #4D90FE;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.15);
+    }
+
+    .yt-search-btn {
+      background: linear-gradient(to bottom, #F8F8F8 0%, #E0E0E0 100%);
+      border: 1px solid #CCCCCC;
+      border-top-right-radius: 2px;
+      border-bottom-right-radius: 2px;
+      padding: 5px 16px;
+      cursor: pointer;
+      color: #555555;
+    }
+
+    .yt-search-btn:hover {
+      background: linear-gradient(to bottom, #F0F0F0 0%, #D4D4D4 100%);
+      border-color: #AAAAAA;
+    }
+
+    /* 2012 Cosmic Panda Dark Theater Stage */
+    .cosmic-theater {
+      background: radial-gradient(circle at center, #2B2B2B 0%, #161616 100%);
+      border-bottom: 1px solid #000000;
+    }
+
+    /* Left Guide Sidebar Items (2012 Style) */
+    .guide-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 12px;
+      color: #333333;
+      font-size: 12px;
+      cursor: pointer;
+      border-left: 3px solid transparent;
+    }
+
+    .guide-item:hover {
+      background-color: #DCDCDC;
+    }
+
+    .guide-item.active {
+      background-color: #333333;
+      color: #FFFFFF;
+      font-weight: bold;
+      border-left-color: #CC181E;
+    }
+
+    /* Classic 2012 Like / Dislike Ratio Bar */
+    .sparkbar-container {
+      width: 128px;
+      height: 4px;
+      background-color: #CCCCCC;
+      display: flex;
+      overflow: hidden;
+      border-radius: 1px;
+    }
+
+    .sparkbar-likes {
+      background-color: #069900;
+      height: 100%;
+      transition: width 0.25s ease;
+    }
+
+    .sparkbar-dislikes {
+      background-color: #CC181E;
+      height: 100%;
+      transition: width 0.25s ease;
+    }
+
+    /* Custom Toast Notification (No alert() ever!) */
+    #toast-box {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #222222;
+      color: #FFFFFF;
+      border: 1px solid #444444;
+      border-left: 4px solid #CC181E;
+      padding: 10px 16px;
+      border-radius: 3px;
+      font-size: 12px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+      z-index: 9999;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    #toast-box.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Classic 2012 Thumbnail Badge */
+    .video-badge {
+      position: absolute;
+      bottom: 4px;
+      right: 4px;
+      background-color: rgba(0, 0, 0, 0.85);
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: bold;
+      padding: 1px 5px;
+      border-radius: 2px;
+      line-height: 1.25;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =====================================================================
+       2012 MASTHEAD HEADER
+       ===================================================================== -->
+  <header class="yt-masthead sticky top-0 z-40">
+    <div class="max-w-[1180px] mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-3">
+
+      <!-- Left: Glossy 2012 Logo + Search + Nav -->
+      <div class="flex items-center gap-3 sm:gap-4 flex-wrap">
+        <a href="#" id="logo-home-btn" class="flex items-center no-underline select-none" title="BruhTube Home">
+          <span class="text-[22px] font-bold tracking-tighter text-[#222222]">Bruh<span class="tube-badge">Tube</span></span>
+          <span class="hidden sm:inline-block text-[10px] text-[#777777] ml-2 border-l border-[#CCCCCC] pl-2 leading-tight">
+            Broadcast<br/>Yourself™
+          </span>
+        </a>
+
+        <!-- Search Form -->
+        <form id="search-form" class="flex items-center">
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Search repo videos..."
+            class="yt-search-input w-[140px] sm:w-[240px] md:w-[340px]"
+          />
+          <button type="submit" class="yt-search-btn" title="Search">
+            <i class="fas fa-search text-xs"></i>
+          </button>
+        </form>
+
+        <button type="button" id="nav-browse-btn" class="hidden md:inline-block text-[#555555] hover:text-[#1C62B9] font-bold text-xs cursor-pointer bg-transparent border-none">
+          Browse
+        </button>
+        <span class="hidden md:inline text-[#CCCCCC]">|</span>
+        <button type="button" id="nav-test-local-btn" class="text-[#555555] hover:text-[#1C62B9] font-bold text-xs cursor-pointer bg-transparent border-none flex items-center gap-1" title="Test a local video file in the player">
+          <i class="fas fa-folder-open text-[11px] text-[#CC181E]"></i> Test Local File
+        </button>
+      </div>
+
+      <!-- Right: Channel / Repo Badge -->
+      <div class="flex items-center gap-2.5">
+        <button type="button" id="header-sync-btn" class="yt-btn">
+          <i id="header-sync-icon" class="fas fa-sync-alt text-[#1C62B9]"></i> Refresh Repo
+        </button>
+        <div class="flex items-center gap-2 pl-2 border-l border-[#DDDDDD]">
+          <div class="w-7 h-7 rounded-[2px] bg-gradient-to-br from-[#1C62B9] to-[#0D3466] text-white font-bold text-xs flex items-center justify-center shadow-inner border border-[#0B2850]">
+            BS
+          </div>
+          <div class="leading-tight">
+            <div class="text-xs font-bold text-[#1C62B9]">@BruhboyOfficial</div>
+            <div class="text-[10px] text-[#777777]">BruhboyOfficial/BruhTube</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- MAIN APP ROOT -->
+  <div id="app-root">
+
+    <!-- ===================================================================
+         VIEW 1: 2012 HOMEPAGE / REPO VIDEO FEED
+         =================================================================== -->
+    <div id="home-view" class="max-w-[1180px] mx-auto px-3 sm:px-5 py-4">
+      <div class="flex flex-col md:flex-row gap-4">
+
+        <!-- Left 2012 Guide Sidebar + GitHub Controls -->
+        <aside class="w-full md:w-[240px] shrink-0 space-y-3">
+          <div class="bg-[#F4F4F4] border border-[#CCCCCC] rounded-[2px] overflow-hidden shadow-xs">
+            <!-- Channel & Repo Summary -->
+            <div class="p-3 bg-gradient-to-b from-[#FFFFFF] to-[#EFEFEF] border-b border-[#CCCCCC]">
+              <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-[2px] bg-gradient-to-br from-[#CC181E] to-[#7A090D] text-white font-bold text-base flex items-center justify-center border border-[#660508]">
+                  B
+                </div>
+                <div class="min-w-0">
+                  <div class="font-bold text-xs text-[#222222] truncate">Bruhboy Studios</div>
+                  <div class="text-[11px] text-[#666666] truncate">@BruhboyOfficial</div>
+                </div>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-[#DDDDDD] flex justify-between text-[11px] text-[#555555]">
+                <span><strong id="sidebar-sub-count">1,042</strong> subscribers</span>
+                <span><strong id="sidebar-vid-count">0</strong> repo videos</span>
+              </div>
+            </div>
+
+            <!-- Folder / View Filter -->
+            <div class="py-1.5">
+              <div class="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#777777]">
+                BruhTube Guide
+              </div>
+              <div class="guide-item active" data-filter="All">
+                <i class="fas fa-film w-4 text-center text-[#CC181E]"></i> All Repo Videos
+              </div>
+              <div class="guide-item" data-filter="Root">
+                <i class="fab fa-git-alt w-4 text-center text-[#1C62B9]"></i> Root Folder (/)
+              </div>
+              <div class="guide-item" data-filter="videos/">
+                <i class="fas fa-folder w-4 text-center text-[#555555]"></i> videos/ Folder
+              </div>
+              <div class="guide-item" data-filter="media/">
+                <i class="fas fa-photo-film w-4 text-center text-[#2E7D32]"></i> media/ Folder
+              </div>
+              <div class="guide-item" data-filter="Subfolders">
+                <i class="fas fa-sitemap w-4 text-center text-[#6D28D9]"></i> Subfolders
+              </div>
+            </div>
+          </div>
+
+          <!-- GitHub Repository Controls Box -->
+          <div class="bg-[#F4F4F4] border border-[#CCCCCC] rounded-[2px] p-3 text-[11px] space-y-2.5">
+            <div class="font-bold text-xs text-[#222222] flex items-center justify-between border-b border-[#DDDDDD] pb-1.5">
+              <span><i class="fab fa-github"></i> Repo Loader Controls</span>
+              <span id="active-branch-badge" class="bg-[#333333] text-white text-[10px] px-1.5 py-0.5 rounded-[2px] font-mono">main</span>
+            </div>
+
+            <!-- Branch Switcher -->
+            <div>
+              <label for="branch-select" class="block font-bold text-[#444444] mb-1">Branch:</label>
+              <div class="flex gap-1">
+                <select id="branch-select" class="flex-1 border border-[#CCCCCC] bg-white rounded-[2px] px-2 py-1 text-xs font-mono">
+                  <option value="auto">Auto-detect (main / master)</option>
+                  <option value="main">main</option>
+                  <option value="master">master</option>
+                </select>
+                <button type="button" id="sidebar-sync-btn" class="yt-btn" title="Sync now">
+                  <i id="sidebar-sync-icon" class="fas fa-sync-alt"></i> Sync
+                </button>
+              </div>
+            </div>
+
+            <!-- Optional GitHub Personal Access Token -->
+            <div>
+              <label for="gh-token-input" class="block font-bold text-[#444444] mb-1">
+                GitHub PAT <span class="font-normal text-[#777777]">(optional, for rate limits)</span>
+              </label>
+              <div class="flex gap-1">
+                <input
+                  type="password"
+                  id="gh-token-input"
+                  placeholder="ghp_... (optional)"
+                  class="flex-1 border border-[#CCCCCC] bg-white rounded-[2px] px-2 py-1 text-[11px] font-mono outline-none focus:border-[#4D90FE]"
+                />
+                <button type="button" id="save-token-btn" class="yt-btn">Save</button>
+              </div>
+              <div id="token-status-msg" class="text-[10px] text-[#666666] mt-1">
+                Using unauthenticated GitHub REST API.
+              </div>
+            </div>
+
+            <!-- Local Preview File Picker -->
+            <div class="pt-2 border-t border-[#DDDDDD]">
+              <label for="local-preview-input" class="block font-bold text-[#444444] mb-1">
+                Local Player Test (.mp4/.webm):
+              </label>
+              <input
+                type="file"
+                id="local-preview-input"
+                accept="video/mp4,video/webm,video/ogg,video/quicktime,video/x-m4v,video/*"
+                class="w-full text-[10px]"
+              />
+            </div>
+          </div>
+        </aside>
+
+        <!-- Main Feed Column -->
+        <main class="flex-1 bg-white border border-[#CCCCCC] rounded-[2px] p-4 shadow-xs min-w-0">
+
+          <!-- GitHub Repository Status Banner -->
+          <div id="repo-status-banner" class="mb-4 px-3 py-2.5 bg-[#F4F8FD] border border-[#C8DDF5] rounded-[2px] flex flex-wrap items-center justify-between gap-2 text-xs text-[#223B59]">
+            <div class="flex items-start sm:items-center gap-2 min-w-0">
+              <i id="repo-banner-icon" class="fab fa-github text-base text-[#333333] mt-0.5 sm:mt-0 shrink-0"></i>
+              <span id="repo-banner-text" class="break-words">
+                Querying GitHub REST API for <strong>BruhboyOfficial/BruhTube</strong>...
+              </span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <a
+                href="https://github.com/BruhboyOfficial/BruhTube"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="yt-btn no-underline"
+              >
+                <i class="fas fa-external-link-alt"></i> View Repo
+              </a>
+              <button type="button" id="banner-refresh-btn" class="yt-btn-primary">
+                <i class="fas fa-rotate"></i> Refresh
+              </button>
+            </div>
+          </div>
+
+          <!-- Feed Header -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-4 border-b border-[#E2E2E2]">
+            <h1 id="feed-heading" class="text-[16px] font-bold text-[#222222] m-0 flex items-center gap-2">
+              <span class="bg-[#CC181E] text-white text-[10px] px-1.5 py-0.5 rounded-[2px] uppercase">Live Repo</span>
+              BruhboyOfficial/BruhTube Videos
+            </h1>
+            <span id="feed-count-label" class="text-[11px] text-[#666666] font-bold">0 videos</span>
+          </div>
+
+          <!-- Dynamic Repo Video Grid OR Honest 0-Video Empty State -->
+          <div id="video-grid-container"></div>
+
+        </main>
+
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         VIEW 2: 2012 "COSMIC PANDA" WATCH PAGE (<video controls autoplay>)
+         =================================================================== -->
+    <div id="watch-view" class="hidden">
+
+      <!-- Top Channel & Title Bar -->
+      <div class="bg-[#F1F1F1] border-b border-[#CCCCCC]">
+        <div class="max-w-[1060px] mx-auto px-3 sm:px-5 py-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+            <button type="button" id="back-to-home-btn" class="yt-btn">
+              <i class="fas fa-arrow-left"></i> Back to Repo Videos
+            </button>
+            <div id="watch-source-tag" class="text-[11px] text-[#666666] font-mono truncate max-w-[420px]">
+              Source: BruhboyOfficial/BruhTube
+            </div>
+          </div>
+
+          <h1 id="watch-title" class="text-[18px] sm:text-[20px] font-bold text-[#222222] m-0 mb-2 leading-snug break-words">
+            Video Title
+          </h1>
+
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-[2px] bg-gradient-to-br from-[#1C62B9] to-[#0D3466] text-white font-bold text-xs flex items-center justify-center border border-[#0B2850]">
+                BS
+              </div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <span id="watch-author" class="font-bold text-xs text-[#333333]">@BruhboyOfficial</span>
+                  <span class="text-[#CCCCCC]">|</span>
+                  <span class="text-[11px] text-[#666666]"><strong id="watch-vid-count">0</strong> repo videos</span>
+                </div>
+              </div>
+
+              <!-- Classic 2012 Subscribe Button + Count -->
+              <div class="flex items-center ml-1">
+                <button type="button" id="subscribe-btn" class="yt-btn-subscribe">
+                  <i class="fab fa-youtube"></i> <span id="subscribe-text">Subscribe</span>
+                </button>
+                <span id="subscribe-count-bubble" class="bg-white border border-l-0 border-[#CCCCCC] px-2 py-[5px] text-[11px] font-bold text-[#555555] rounded-r-[2px]">
+                  1,042
+                </span>
+              </div>
+            </div>
+
+            <!-- CDN Mirror Switcher (jsDelivr <-> raw.githubusercontent.com) -->
+            <div class="flex items-center gap-1.5 text-[11px]">
+              <span class="text-[#666666]">Stream CDN:</span>
+              <button type="button" id="cdn-jsdelivr-btn" class="yt-btn active !py-0.5 !px-2 !text-[10px]">jsDelivr</button>
+              <button type="button" id="cdn-raw-btn" class="yt-btn !py-0.5 !px-2 !text-[10px]">raw.githubusercontent.com</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cosmic Panda Dark Charcoal Theater Stage -->
+      <div class="cosmic-theater py-3 px-2 sm:px-5">
+        <div class="max-w-[854px] mx-auto bg-black shadow-[0_4px_20px_rgba(0,0,0,0.85)] border border-[#333333]">
+          <div class="relative w-full aspect-video bg-black flex items-center justify-center">
+            <video
+              id="repo-video-player"
+              controls
+              autoplay
+              playsinline
+              class="w-full h-full object-contain bg-black"
+            ></video>
+          </div>
+          <div id="player-cdn-bar" class="bg-[#1A1A1A] border-t border-[#333333] px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#BBBBBB] font-mono">
+            <span id="active-stream-url" class="truncate max-w-[620px]">Stream URL: —</span>
+            <span id="player-fallback-status" class="text-[#93C5FD]">Ready</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Below Player: 2-Column 2012 Watch Layout -->
+      <div class="max-w-[1060px] mx-auto px-3 sm:px-5 py-4">
+        <div class="flex flex-col lg:flex-row gap-4">
+
+          <!-- Left Main Column -->
+          <div class="flex-1 min-w-0">
+
+            <!-- Action Bar + Views + Green/Red Like/Dislike Ratio Bar -->
+            <div class="bg-white border border-[#CCCCCC] rounded-[2px] p-3 mb-3">
+              <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#E5E5E5]">
+
+                <!-- Left Action Buttons -->
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <button type="button" id="like-btn" class="yt-btn" title="I like this">
+                    <i class="fas fa-thumbs-up text-[#555555]"></i> <span id="like-count-label">0</span>
+                  </button>
+                  <button type="button" id="dislike-btn" class="yt-btn" title="I dislike this">
+                    <i class="fas fa-thumbs-down text-[#555555]"></i>
+                  </button>
+                  <button type="button" id="toggle-desc-btn" class="yt-btn active">
+                    <i class="fas fa-align-left"></i> Description
+                  </button>
+                  <button type="button" id="copy-share-btn" class="yt-btn">
+                    <i class="fas fa-share"></i> Share Link
+                  </button>
+                </div>
+
+                <!-- Right Views + Green/Red Sparkbar -->
+                <div class="text-right ml-auto">
+                  <div class="text-[18px] font-bold text-[#333333] leading-none mb-1.5">
+                    <span id="watch-views">0</span> <span class="text-xs font-normal text-[#666666]">views</span>
+                  </div>
+                  <div class="sparkbar-container ml-auto mb-1" title="Likes vs Dislikes">
+                    <div id="sparkbar-likes" class="sparkbar-likes" style="width: 100%;"></div>
+                    <div id="sparkbar-dislikes" class="sparkbar-dislikes" style="width: 0%;"></div>
+                  </div>
+                  <div class="text-[10px] text-[#777777]">
+                    <span id="stats-likes">0</span> likes, <span id="stats-dislikes">0</span> dislikes
+                  </div>
+                </div>
+              </div>
+
+              <!-- Collapsible Description Panel -->
+              <div id="watch-desc-panel" class="pt-3 text-xs text-[#333333]">
+                <div class="text-[11px] font-bold text-[#555555] mb-1.5">
+                  Repository path: <span id="watch-repo-path" class="font-mono text-[#1C62B9]">—</span>
+                </div>
+                <p id="watch-description" class="whitespace-pre-line m-0 text-[#333333] leading-relaxed">
+                  —
+                </p>
+              </div>
+            </div>
+
+            <!-- Persistent localStorage Comments Box -->
+            <div class="bg-white border border-[#CCCCCC] rounded-[2px] p-3">
+              <div class="flex items-center justify-between pb-2.5 mb-3 border-b border-[#E5E5E5]">
+                <div class="font-bold text-[13px] text-[#333333]">
+                  All Comments (<span id="comment-total-count">0</span>)
+                </div>
+                <div class="flex items-center gap-1 text-[11px]">
+                  <button type="button" id="sort-top-btn" class="yt-btn active">Top Comments</button>
+                  <button type="button" id="sort-newest-btn" class="yt-btn">Newest First</button>
+                </div>
+              </div>
+
+              <form id="comment-form" class="flex gap-2.5 mb-4">
+                <div class="w-8 h-8 shrink-0 rounded-[2px] bg-gradient-to-br from-[#1C62B9] to-[#0D3466] text-white font-bold text-xs flex items-center justify-center">
+                  BS
+                </div>
+                <div class="flex-1">
+                  <textarea
+                    id="comment-input"
+                    rows="2"
+                    maxlength="500"
+                    placeholder="Add a comment (saved in localStorage)..."
+                    class="w-full border border-[#CCCCCC] rounded-[2px] p-2 text-xs focus:border-[#4D90FE] outline-none resize-y"
+                  ></textarea>
+                  <div class="flex items-center justify-between mt-1.5">
+                    <span id="comment-char-count" class="text-[11px] text-[#777777]">500 characters remaining</span>
+                    <button type="submit" class="yt-btn">Post</button>
+                  </div>
+                </div>
+              </form>
+
+              <div id="comments-list" class="space-y-3"></div>
+            </div>
+
+          </div>
+
+          <!-- Right Sidebar: More Videos From Repo -->
+          <aside class="w-full lg:w-[320px] shrink-0">
+            <div class="bg-white border border-[#CCCCCC] rounded-[2px] p-3">
+              <div class="flex items-center justify-between pb-2 mb-2.5 border-b border-[#E5E5E5]">
+                <span class="font-bold text-xs text-[#333333]">More in BruhboyOfficial/BruhTube</span>
+              </div>
+              <div id="suggestions-list" class="space-y-2.5"></div>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- TOAST MESSAGE BOX (Replaces alert()) -->
+  <div id="toast-box"></div>
+
+  <!-- =====================================================================
+       GITHUB REPOSITORY LOADER & 2012 PORTAL SCRIPT
+       ===================================================================== -->
+  <script>
+    (function () {
+      "use strict";
+
+      // -------------------------------------------------------------------
+      // 1. REPOSITORY & PERSISTENCE CONSTANTS
+      // -------------------------------------------------------------------
+      const OWNER = "BruhboyOfficial";
+      const REPO = "BruhTube";
+      const API_ROOT = `https://api.github.com/repos/${OWNER}/${REPO}`;
+      const STORAGE_KEY = "bruhtube_2012_repo_portal_v1";
+      const VIDEO_EXTENSIONS = [".mp4", ".webm", ".ogg", ".mov", ".m4v"];
+
+      const state = {
+        branchPreference: "auto",
+        activeBranch: "main",
+        ghToken: "",
+        selectedFolderFilter: "All",
+        searchQuery: "",
+        videos: [],
+        currentVideoId: null,
+        preferredCdn: "jsdelivr", // "jsdelivr" | "raw"
+        subscribed: false,
+        subscribers: 1042,
+        commentSort: "top",
+        descExpanded: true,
+        engagementByVideoId: {}
+      };
+
+      function loadSavedEngagement() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          state.subscribed = !!parsed.subscribed;
+          state.subscribers = Number(parsed.subscribers) || 1042;
+          state.branchPreference = parsed.branchPreference || "auto";
+          state.ghToken = parsed.ghToken || "";
+          if (parsed.engagementByVideoId && typeof parsed.engagementByVideoId === "object") {
+            state.engagementByVideoId = parsed.engagementByVideoId;
+          }
+        } catch (err) {
+          console.warn("Unable to read saved BruhTube state:", err);
+        }
+      }
+
+      function saveEngagement() {
+        try {
+          localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify({
+              subscribed: state.subscribed,
+              subscribers: state.subscribers,
+              branchPreference: state.branchPreference,
+              ghToken: state.ghToken,
+              engagementByVideoId: state.engagementByVideoId
+            })
+          );
+        } catch (err) {
+          console.warn("Unable to save BruhTube state:", err);
+        }
+      }
+
+      function getVideoEngagement(videoId) {
+        if (!state.engagementByVideoId[videoId]) {
+          state.engagementByVideoId[videoId] = {
+            views: 0,
+            likes: 0,
+            dislikes: 0,
+            userVote: null,
+            comments: []
+          };
+        }
+        return state.engagementByVideoId[videoId];
+      }
+
+      // -------------------------------------------------------------------
+      // 2. HELPERS
+      // -------------------------------------------------------------------
+      let toastTimeout = null;
+      function showToast(msg) {
+        const toast = document.getElementById("toast-box");
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toast.classList.remove("show");
+        }, 2800);
+      }
+
+      function escapeHTML(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function hasVideoExt(filePath = "") {
+        const lower = String(filePath).toLowerCase();
+        return VIDEO_EXTENSIONS.some((ext) => lower.endsWith(ext));
+      }
+
+      function titleFromPath(filePath = "") {
+        const leaf = String(filePath).split("/").pop() || "Untitled Video";
+        const noExt = leaf.replace(/\.[^/.]+$/, "");
+        return (
+          noExt
+            .replace(/[-_]+/g, " ")
+            .replace(/\s+/g, " ")
+            .trim()
+            .replace(/\b\w/g, (c) => c.toUpperCase()) || leaf
+        );
+      }
+
+      function folderBucketFromPath(filePath = "") {
+        const clean = String(filePath).replace(/^\/+/, "");
+        if (!clean.includes("/")) return "Root";
+        const top = clean.split("/")[0].toLowerCase();
+        if (top === "videos") return "videos/";
+        if (top === "media") return "media/";
+        return "Subfolders";
+      }
+
+      function buildCdnUrls(repoPath, branch) {
+        const cleanPath = String(repoPath).replace(/^\/+/, "");
+        const encodedSegments = cleanPath
+          .split("/")
+          .filter(Boolean)
+          .map(encodeURIComponent)
+          .join("/");
+        return {
+          jsdelivr: `https://cdn.jsdelivr.net/gh/${OWNER}/${REPO}@${branch}/${encodedSegments}`,
+          raw: `https://raw.githubusercontent.com/${OWNER}/${REPO}/${branch}/${encodedSegments}`
+        };
+      }
+
+      function resolveUrlAgainstRepo(src, branch) {
+        const trimmed = String(src || "").trim();
+        if (!trimmed) return { jsdelivr: "", raw: "" };
+        if (/^https?:\/\//i.test(trimmed) || trimmed.startsWith("blob:")) {
+          return { jsdelivr: trimmed, raw: trimmed };
+        }
+        return buildCdnUrls(trimmed, branch);
+      }
+
+      function getGitHubHeaders() {
+        const headers = {
+          Accept: "application/vnd.github+json"
+        };
+        if (state.ghToken && state.ghToken.trim()) {
+          headers.Authorization = `Bearer ${state.ghToken.trim()}`;
+        }
+        return headers;
+      }
+
+      // -------------------------------------------------------------------
+      // 3. GITHUB REPOSITORY LOADER (Tree + Contents + videos.json)
+      // -------------------------------------------------------------------
+      function setStatusBanner(text, mode = "info") {
+        const banner = document.getElementById("repo-status-banner");
+        const bannerText = document.getElementById("repo-banner-text");
+        const bannerIcon = document.getElementById("repo-banner-icon");
+
+        bannerText.textContent = text;
+        if (mode === "error") {
+          banner.className =
+            "mb-4 px-3 py-2.5 bg-[#FFF5F5] border border-[#E5B3B3] rounded-[2px] flex flex-wrap items-center justify-between gap-2 text-xs text-[#7F1D1D]";
+          bannerIcon.className = "fas fa-triangle-exclamation text-base text-[#CC181E] shrink-0";
+        } else if (mode === "empty") {
+          banner.className =
+            "mb-4 px-3 py-2.5 bg-[#FFFDF0] border border-[#E5D793] rounded-[2px] flex flex-wrap items-center justify-between gap-2 text-xs text-[#5A4E1A]";
+          bannerIcon.className = "fab fa-github text-base text-[#5A4E1A] shrink-0";
+        } else {
+          banner.className =
+            "mb-4 px-3 py-2.5 bg-[#F4F8FD] border border-[#C8DDF5] rounded-[2px] flex flex-wrap items-center justify-between gap-2 text-xs text-[#223B59]";
+          bannerIcon.className = "fab fa-github text-base text-[#333333] shrink-0";
+        }
+      }
+
+      async function resolveBranch() {
+        if (state.branchPreference && state.branchPreference !== "auto") {
+          return state.branchPreference;
+        }
+        for (const candidate of ["main", "master"]) {
+          try {
+            const res = await fetch(`${API_ROOT}/branches/${encodeURIComponent(candidate)}`, {
+              headers: getGitHubHeaders()
+            });
+            if (res.ok) {
+              return candidate;
+            }
+          } catch (_) {
+            // Try next branch candidate
+          }
+        }
+        return "main";
+      }
+
+      async function fetchRepoTreeEntries(branch) {
+        const treeUrl = `${API_ROOT}/git/trees/${encodeURIComponent(branch)}?recursive=1`;
+        const treeRes = await fetch(treeUrl, { headers: getGitHubHeaders() });
+
+        if (treeRes.ok) {
+          const treeData = await treeRes.json();
+          if (Array.isArray(treeData.tree)) {
+            return treeData.tree.filter((item) => item && item.type === "blob" && item.path);
+          }
+        }
+
+        const folders = ["", "videos", "media"];
+        const collected = [];
+        for (const folder of folders) {
+          const enc = folder ? `/${encodeURIComponent(folder)}` : "";
+          const cRes = await fetch(`${API_ROOT}/contents${enc}?ref=${encodeURIComponent(branch)}`, {
+            headers: getGitHubHeaders()
+          });
+          if (cRes.ok) {
+            const items = await cRes.json();
+            if (Array.isArray(items)) {
+              for (const entry of items) {
+                if (entry.type === "file") {
+                  collected.push({
+                    path: entry.path,
+                    sha: entry.sha,
+                    size: entry.size
+                  });
+                }
+              }
+            }
+          }
+        }
+        return collected;
+      }
+
+      async function fetchManifestIfPresent(branch) {
+        const manifestUrl = `https://raw.githubusercontent.com/${OWNER}/${REPO}/${encodeURIComponent(branch)}/videos.json`;
+        try {
+          const res = await fetch(`${manifestUrl}?t=${Date.now()}`);
+          if (!res.ok) return [];
+          const data = await res.json();
+          const list = Array.isArray(data) ? data : Array.isArray(data?.videos) ? data.videos : [];
+
+          return list
+            .filter((item) => item && (item.url || item.path || item.file || item.src))
+            .map((item, index) => {
+              const rawRef = String(item.url || item.path || item.file || item.src).trim();
+              const cleanPath = rawRef.replace(/^\/+/, "");
+              const urls = resolveUrlAgainstRepo(rawRef, branch);
+              const id = item.id
+                ? String(item.id)
+                : `manifest_${cleanPath.replace(/[^a-zA-Z0-9_-]/g, "_") || index}`;
+
+              return {
+                id,
+                title: item.title ? String(item.title) : titleFromPath(cleanPath),
+                author: item.author ? String(item.author) : "@BruhboyOfficial",
+                repoPath: cleanPath,
+                branch,
+                folderBucket: folderBucketFromPath(cleanPath),
+                ext: (cleanPath.split(".").pop() || "MP4").toUpperCase(),
+                sizeBytes: Number(item.size) || 0,
+                description:
+                  item.description ||
+                  `Loaded from ${OWNER}/${REPO} (${branch}/${cleanPath}) via videos.json.`,
+                urls,
+                isLocalTest: false
+              };
+            });
+        } catch (_) {
+          return [];
+        }
+      }
+
+      async function syncFromGitHub(isManualRefresh = false) {
+        const headerIcon = document.getElementById("header-sync-icon");
+        const sidebarIcon = document.getElementById("sidebar-sync-icon");
+        if (headerIcon) headerIcon.classList.add("fa-spin");
+        if (sidebarIcon) sidebarIcon.classList.add("fa-spin");
+
+        setStatusBanner(`Scanning ${OWNER}/${REPO} via GitHub API...`, "info");
+
+        try {
+          const branch = await resolveBranch();
+          state.activeBranch = branch;
+          document.getElementById("active-branch-badge").textContent = branch;
+
+          const blobs = await fetchRepoTreeEntries(branch);
+          const manifestVideos = await fetchManifestIfPresent(branch);
+          const videoBlobs = blobs.filter((blob) => hasVideoExt(blob.path));
+
+          const discovered = [...manifestVideos];
+          const seenKeys = new Set(
+            discovered.flatMap((v) => [v.id.toLowerCase(), v.repoPath.toLowerCase(), v.urls.raw.toLowerCase()])
+          );
+
+          videoBlobs.forEach((blob, idx) => {
+            const cleanPath = String(blob.path).replace(/^\/+/, "");
+            const urls = buildCdnUrls(cleanPath, branch);
+            const id = `repo_${blob.sha || cleanPath.replace(/[^a-zA-Z0-9_-]/g, "_") || idx}`;
+
+            if (
+              seenKeys.has(id.toLowerCase()) ||
+              seenKeys.has(cleanPath.toLowerCase()) ||
+              seenKeys.has(urls.raw.toLowerCase())
+            ) {
+              return;
+            }
+            seenKeys.add(id.toLowerCase());
+            seenKeys.add(cleanPath.toLowerCase());
+            seenKeys.add(urls.raw.toLowerCase());
+
+            discovered.push({
+              id,
+              title: titleFromPath(cleanPath),
+              author: "@BruhboyOfficial",
+              repoPath: cleanPath,
+              branch,
+              folderBucket: folderBucketFromPath(cleanPath),
+              ext: (cleanPath.split(".").pop() || "MP4").toUpperCase(),
+              sizeBytes: Number(blob.size) || 0,
+              description: `Streamed directly from GitHub repository ${OWNER}/${REPO} (${branch}/${cleanPath}).`,
+              urls,
+              isLocalTest: false
+            });
+          });
+
+          const localTestVideos = state.videos.filter((v) => v.isLocalTest);
+          state.videos = [...discovered, ...localTestVideos];
+
+          if (state.videos.length > 0) {
+            if (!state.videos.some((v) => v.id === state.currentVideoId)) {
+              state.currentVideoId = state.videos[0].id;
+            }
+            setStatusBanner(
+              `Connected to ${OWNER}/${REPO} [${branch}] — found ${discovered.length} video${discovered.length === 1 ? "" : "s"} in repository.`,
+              "info"
+            );
+            if (isManualRefresh) {
+              showToast(`Synced ${discovered.length} repo video(s) from ${OWNER}/${REPO}.`);
+            }
+          } else {
+            state.currentVideoId = null;
+            setStatusBanner(
+              `0 videos found in ${OWNER}/${REPO} [${branch}]. Add .mp4/.webm/.ogg/.mov/.m4v files or a videos.json manifest to the repository.`,
+              "empty"
+            );
+            if (isManualRefresh) {
+              showToast(`0 videos found in ${OWNER}/${REPO} [${branch}].`);
+            }
+          }
+
+          renderHome();
+          if (!document.getElementById("watch-view").classList.contains("hidden")) {
+            if (state.currentVideoId) {
+              loadVideoIntoPlayer(state.currentVideoId, false);
+            } else {
+              showHomeView();
+            }
+          }
+        } catch (err) {
+          console.error("GitHub repository sync error:", err);
+          const localTestVideos = state.videos.filter((v) => v.isLocalTest);
+          state.videos = [...localTestVideos];
+
+          const isRateLimit = String(err.message || "").includes("403");
+          setStatusBanner(
+            isRateLimit
+              ? `GitHub API rate limit reached (403) for ${OWNER}/${REPO}. Add a GitHub PAT in the sidebar and click Sync.`
+              : `Could not fetch ${OWNER}/${REPO} via GitHub API (${err.message || "network error"}). Check repository visibility/branch or add a PAT.`,
+            "error"
+          );
+          if (isManualRefresh) {
+            showToast("Failed to sync from GitHub repository.");
+          }
+          renderHome();
+        } finally {
+          if (headerIcon) headerIcon.classList.remove("fa-spin");
+          if (sidebarIcon) sidebarIcon.classList.remove("fa-spin");
+        }
+      }
+
+      // -------------------------------------------------------------------
+      // 4. HOMEPAGE RENDERING & HONEST EMPTY STATE
+      // -------------------------------------------------------------------
+      function renderHome() {
+        document.getElementById("sidebar-sub-count").textContent = state.subscribers.toLocaleString();
+        document.getElementById("sidebar-vid-count").textContent = String(state.videos.length);
+
+        const q = state.searchQuery.trim().toLowerCase();
+        const filtered = state.videos.filter((v) => {
+          const folderOk =
+            state.selectedFolderFilter === "All" ||
+            (state.selectedFolderFilter === "Subfolders" &&
+              v.folderBucket !== "Root" &&
+              v.folderBucket !== "videos/" &&
+              v.folderBucket !== "media/") ||
+            v.folderBucket === state.selectedFolderFilter;
+
+          const searchOk =
+            !q ||
+            v.title.toLowerCase().includes(q) ||
+            v.repoPath.toLowerCase().includes(q) ||
+            v.description.toLowerCase().includes(q);
+
+          return folderOk && searchOk;
+        });
+
+        document.getElementById("feed-count-label").textContent = `${filtered.length} video${filtered.length === 1 ? "" : "s"}`;
+
+        const container = document.getElementById("video-grid-container");
+
+        if (filtered.length === 0) {
+          const isRepoActuallyEmpty = state.videos.length === 0;
+          container.innerHTML = `
+            <div class="bg-[#FAFAFA] border border-dashed border-[#CCCCCC] rounded-[2px] p-7 text-center">
+              <div class="w-11 h-11 mx-auto mb-2.5 rounded-[2px] bg-[#EFEFEF] border border-[#CCCCCC] flex items-center justify-center text-[#555555]">
+                <i class="fab fa-github text-xl"></i>
+              </div>
+              <h2 class="text-[15px] font-bold text-[#222222] m-0 mb-1.5">
+                ${
+                  isRepoActuallyEmpty
+                    ? `0 videos found in ${escapeHTML(OWNER)}/${escapeHTML(REPO)}`
+                    : "No matching videos for this filter"
+                }
+              </h2>
+              <p class="text-xs text-[#666666] max-w-[540px] mx-auto mb-3 leading-relaxed">
+                ${
+                  isRepoActuallyEmpty
+                    ? `No hard-coded or fake demo videos are included. Commit video files (<strong>.mp4</strong>, <strong>.webm</strong>, <strong>.ogg</strong>, <strong>.mov</strong>, <strong>.m4v</strong>) or a <strong>videos.json</strong> manifest to <strong>${escapeHTML(OWNER)}/${escapeHTML(REPO)}</strong>.`
+                    : `Try clearing your search box or switching back to <strong>All Repo Videos</strong>.`
+                }
+              </p>
+              <div class="text-left max-w-[520px] mx-auto bg-[#F4F4F4] border border-[#DDDDDD] rounded-[2px] p-2.5 text-[11px] font-mono text-[#333333] mb-3">
+                <div>// Optional videos.json in ${escapeHTML(OWNER)}/${escapeHTML(REPO)}</div>
+                <div>[</div>
+                <div>&nbsp;&nbsp;{ "title": "My Video", "url": "videos/clip.mp4", "description": "Repo upload" }</div>
+                <div>]</div>
+              </div>
+              <div class="flex flex-wrap items-center justify-center gap-2">
+                <button type="button" id="empty-refresh-btn" class="yt-btn-primary">
+                  <i class="fas fa-sync-alt"></i> Check Repo Again
+                </button>
+                <label class="yt-btn cursor-pointer">
+                  <i class="fas fa-folder-open text-[#CC181E]"></i> Test Local Video File
+                  <input type="file" accept="video/*" class="hidden empty-local-file-input" />
+                </label>
+              </div>
+            </div>
+          `;
+
+          document.getElementById("empty-refresh-btn")?.addEventListener("click", () => {
+            syncFromGitHub(true);
+          });
+          container.querySelector(".empty-local-file-input")?.addEventListener("change", (e) => {
+            handleLocalFileSelection(e.target.files?.[0]);
+          });
+          return;
+        }
+
+        container.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${filtered
+              .map((v) => {
+                const eng = getVideoEngagement(v.id);
+                const sizeLabel = v.sizeBytes ? ` • ${(v.sizeBytes / (1024 * 1024)).toFixed(1)} MB` : "";
+                return `
+                  <div class="repo-video-card group cursor-pointer flex flex-col" data-vid="${escapeHTML(v.id)}">
+                    <div class="relative w-full aspect-video border border-[#CCCCCC] group-hover:border-[#1C62B9] bg-[#181818] overflow-hidden mb-1.5 flex flex-col items-center justify-center text-white">
+                      <i class="fas fa-play-circle text-3xl text-white/80 group-hover:text-[#CC181E] transition mb-1"></i>
+                      <span class="text-[10px] font-mono text-[#BBBBBB] px-2 truncate max-w-full">${escapeHTML(v.repoPath)}</span>
+                      <span class="video-badge">${escapeHTML(v.ext)}</span>
+                    </div>
+                    <div class="text-[13px] font-bold text-[#1C62B9] group-hover:underline leading-snug line-clamp-2 mb-0.5">
+                      ${escapeHTML(v.title)}
+                    </div>
+                    <div class="text-[11px] text-[#666666]">
+                      by <span class="text-[#333333]">${escapeHTML(v.author)}</span> • ${escapeHTML(v.branch)}
+                    </div>
+                    <div class="text-[11px] text-[#777777]">
+                      ${Number(eng.views || 0).toLocaleString()} views${sizeLabel}
+                    </div>
+                  </div>
+                `;
+              })
+              .join("")}
+          </div>
+        `;
+
+        container.querySelectorAll(".repo-video-card").forEach((card) => {
+          card.addEventListener("click", () => {
+            openWatchPage(card.getAttribute("data-vid"));
+          });
+        });
+      }
+
+      // -------------------------------------------------------------------
+      // 5. <video controls autoplay> PLAYER WITH CDN FALLBACK
+      // -------------------------------------------------------------------
+      const videoEl = document.getElementById("repo-video-player");
+      let fallbackAttemptedForCurrentSrc = false;
+
+      function getVideoById(id) {
+        return state.videos.find((v) => v.id === id) || null;
+      }
+
+      function applyStreamSource(video, autoStart = true) {
+        if (!video) return;
+        fallbackAttemptedForCurrentSrc = false;
+
+        const chosenUrl =
+          state.preferredCdn === "raw"
+            ? video.urls.raw || video.urls.jsdelivr
+            : video.urls.jsdelivr || video.urls.raw;
+
+        document.getElementById("active-stream-url").textContent = `Stream URL: ${chosenUrl}`;
+        document.getElementById("player-fallback-status").textContent =
+          video.isLocalTest ? "Local File" : `CDN: ${state.preferredCdn === "raw" ? "raw.githubusercontent.com" : "jsDelivr"}`;
+
+        videoEl.autoplay = !!autoStart;
+        videoEl.src = chosenUrl;
+        videoEl.load();
+        if (autoStart) {
+          videoEl.play().catch(() => {});
+        }
+      }
+
+      videoEl.addEventListener("error", () => {
+        const video = getVideoById(state.currentVideoId);
+        if (!video || video.isLocalTest || fallbackAttemptedForCurrentSrc) {
+          document.getElementById("player-fallback-status").textContent = "Playback error";
+          return;
+        }
+
+        fallbackAttemptedForCurrentSrc = true;
+        const altCdn = state.preferredCdn === "jsdelivr" ? "raw" : "jsdelivr";
+        const altUrl = altCdn === "raw" ? video.urls.raw : video.urls.jsdelivr;
+
+        if (altUrl && altUrl !== videoEl.src) {
+          state.preferredCdn = altCdn;
+          updateCdnButtons();
+          document.getElementById("player-fallback-status").textContent = `Fallback -> ${altCdn}`;
+          document.getElementById("active-stream-url").textContent = `Stream URL: ${altUrl}`;
+          showToast(`Switched to ${altCdn} fallback stream.`);
+          videoEl.src = altUrl;
+          videoEl.load();
+          videoEl.play().catch(() => {});
+        }
+      });
+
+      function updateCdnButtons() {
+        document.getElementById("cdn-jsdelivr-btn").classList.toggle("active", state.preferredCdn === "jsdelivr");
+        document.getElementById("cdn-raw-btn").classList.toggle("active", state.preferredCdn === "raw");
+      }
+
+      function loadVideoIntoPlayer(videoId, autoStart = true) {
+        const video = getVideoById(videoId);
+        if (!video) return;
+
+        state.currentVideoId = video.id;
+        const eng = getVideoEngagement(video.id);
+        eng.views = (Number(eng.views) || 0) + 1;
+        saveEngagement();
+
+        document.getElementById("watch-title").textContent = video.title;
+        document.getElementById("watch-author").textContent = video.author;
+        document.getElementById("watch-vid-count").textContent = String(state.videos.length);
+        document.getElementById("watch-source-tag").textContent = `Repo: ${OWNER}/${REPO} (${video.branch})`;
+        document.getElementById("watch-repo-path").textContent = video.repoPath;
+        document.getElementById("watch-description").textContent = video.description;
+        document.getElementById("watch-views").textContent = Number(eng.views).toLocaleString();
+
+        updateSubscribeUI();
+        updateEngagementUI(video.id);
+        renderComments(video.id);
+        renderSuggestions(video.id);
+        applyStreamSource(video, autoStart);
+      }
+
+      function openWatchPage(videoId) {
+        document.getElementById("home-view").classList.add("hidden");
+        document.getElementById("watch-view").classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        loadVideoIntoPlayer(videoId, true);
+      }
+
+      function showHomeView() {
+        videoEl.pause();
+        document.getElementById("watch-view").classList.add("hidden");
+        document.getElementById("home-view").classList.remove("hidden");
+        renderHome();
+      }
+
+      // -------------------------------------------------------------------
+      // 6. SUBSCRIPTIONS, LIKE/DISLIKE RATIO BAR & COMMENTS (localStorage)
+      // -------------------------------------------------------------------
+      function updateSubscribeUI() {
+        const btn = document.getElementById("subscribe-btn");
+        const label = document.getElementById("subscribe-text");
+        document.getElementById("subscribe-count-bubble").textContent = state.subscribers.toLocaleString();
+        if (state.subscribed) {
+          btn.className = "yt-btn-subscribed";
+          label.textContent = "Subscribed";
+        } else {
+          btn.className = "yt-btn-subscribe";
+          label.textContent = "Subscribe";
+        }
+      }
+
+      document.getElementById("subscribe-btn").addEventListener("click", () => {
+        state.subscribed = !state.subscribed;
+        state.subscribers += state.subscribed ? 1 : -1;
+        saveEngagement();
+        updateSubscribeUI();
+        showToast(state.subscribed ? "Subscribed to @BruhboyOfficial!" : "Unsubscribed from @BruhboyOfficial.");
+      });
+
+      function updateEngagementUI(videoId) {
+        const eng = getVideoEngagement(videoId);
+        const likes = Number(eng.likes) || 0;
+        const dislikes = Number(eng.dislikes) || 0;
+        const total = likes + dislikes;
+        const likePct = total > 0 ? Math.round((likes / total) * 100) : 100;
+
+        document.getElementById("like-count-label").textContent = likes.toLocaleString();
+        document.getElementById("stats-likes").textContent = likes.toLocaleString();
+        document.getElementById("stats-dislikes").textContent = dislikes.toLocaleString();
+        document.getElementById("sparkbar-likes").style.width = `${likePct}%`;
+        document.getElementById("sparkbar-dislikes").style.width = `${100 - likePct}%`;
+
+        document.getElementById("like-btn").classList.toggle("active", eng.userVote === "like");
+        document.getElementById("dislike-btn").classList.toggle("active", eng.userVote === "dislike");
+      }
+
+      document.getElementById("like-btn").addEventListener("click", () => {
+        if (!state.currentVideoId) return;
+        const eng = getVideoEngagement(state.currentVideoId);
+        if (eng.userVote === "like") {
+          eng.likes = Math.max(0, eng.likes - 1);
+          eng.userVote = null;
+        } else {
+          if (eng.userVote === "dislike") eng.dislikes = Math.max(0, eng.dislikes - 1);
+          eng.likes = (eng.likes || 0) + 1;
+          eng.userVote = "like";
+        }
+        saveEngagement();
+        updateEngagementUI(state.currentVideoId);
+      });
+
+      document.getElementById("dislike-btn").addEventListener("click", () => {
+        if (!state.currentVideoId) return;
+        const eng = getVideoEngagement(state.currentVideoId);
+        if (eng.userVote === "dislike") {
+          eng.dislikes = Math.max(0, eng.dislikes - 1);
+          eng.userVote = null;
+        } else {
+          if (eng.userVote === "like") eng.likes = Math.max(0, eng.likes - 1);
+          eng.dislikes = (eng.dislikes || 0) + 1;
+          eng.userVote = "dislike";
+        }
+        saveEngagement();
+        updateEngagementUI(state.currentVideoId);
+      });
+
+      document.getElementById("toggle-desc-btn").addEventListener("click", (e) => {
+        state.descExpanded = !state.descExpanded;
+        document.getElementById("watch-desc-panel").classList.toggle("hidden", !state.descExpanded);
+        e.currentTarget.classList.toggle("active", state.descExpanded);
+      });
+
+      document.getElementById("copy-share-btn").addEventListener("click", () => {
+        const video = getVideoById(state.currentVideoId);
+        const shareUrl = video?.urls?.jsdelivr || video?.urls?.raw || window.location.href;
+        const temp = document.createElement("textarea");
+        temp.value = shareUrl;
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand("copy");
+          showToast("Video stream URL copied to clipboard!");
+        } catch (_) {
+          showToast("Could not copy URL automatically.");
+        }
+        document.body.removeChild(temp);
+      });
+
+      function renderComments(videoId) {
+        const eng = getVideoEngagement(videoId);
+        const comments = Array.isArray(eng.comments) ? [...eng.comments] : [];
+        document.getElementById("comment-total-count").textContent = String(comments.length);
+
+        if (state.commentSort === "top") {
+          comments.sort((a, b) => (b.likes || 0) - (a.likes || 0));
+        }
+
+        const listEl = document.getElementById("comments-list");
+        if (comments.length === 0) {
+          listEl.innerHTML = `<div class="text-xs text-[#777777] py-2">No comments yet. Post the first comment above!</div>`;
+          return;
+        }
+
+        listEl.innerHTML = comments
+          .map(
+            (c) => `
+            <div class="flex gap-2.5 pb-2.5 border-b border-[#F0F0F0] last:border-b-0">
+              <div class="w-8 h-8 shrink-0 rounded-[2px] bg-[#E2E8F0] border border-[#CBD5E1] text-[#334155] font-bold text-xs flex items-center justify-center">
+                ${escapeHTML(String(c.author || "BS").slice(0, 2).toUpperCase())}
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-2 text-[11px] mb-0.5">
+                  <span class="font-bold text-[#1C62B9]">${escapeHTML(c.author)}</span>
+                  <span class="text-[#777777]">${escapeHTML(c.time)}</span>
+                </div>
+                <p class="text-xs text-[#333333] m-0 mb-1 break-words">${escapeHTML(c.text)}</p>
+                <button type="button" class="comment-like-btn bg-transparent border-none p-0 text-[11px] text-[#666666] hover:text-[#069900] cursor-pointer inline-flex items-center gap-1" data-cid="${escapeHTML(c.id)}">
+                  <i class="fas fa-thumbs-up"></i> <span>${c.likes || 0}</span>
+                </button>
+              </div>
+            </div>
+          `
+          )
+          .join("");
+
+        listEl.querySelectorAll(".comment-like-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const cid = btn.getAttribute("data-cid");
+            const target = eng.comments.find((item) => item.id === cid);
+            if (target) {
+              target.likes = (target.likes || 0) + 1;
+              saveEngagement();
+              renderComments(videoId);
+            }
+          });
+        });
+      }
+
+      const commentInput = document.getElementById("comment-input");
+      commentInput.addEventListener("input", () => {
+        document.getElementById("comment-char-count").textContent = `${500 - commentInput.value.length} characters remaining`;
+      });
+
+      document.getElementById("comment-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!state.currentVideoId) return;
+        const text = commentInput.value.trim();
+        if (!text) return;
+
+        const eng = getVideoEngagement(state.currentVideoId);
+        eng.comments.unshift({
+          id: "c_" + Date.now(),
+          author: "@BruhboyOfficial",
+          time: "Just now",
+          text,
+          likes: 1
+        });
+        commentInput.value = "";
+        document.getElementById("comment-char-count").textContent = "500 characters remaining";
+        saveEngagement();
+        renderComments(state.currentVideoId);
+        showToast("Comment saved to localStorage!");
+      });
+
+      document.getElementById("sort-top-btn").addEventListener("click", () => {
+        state.commentSort = "top";
+        document.getElementById("sort-top-btn").classList.add("active");
+        document.getElementById("sort-newest-btn").classList.remove("active");
+        if (state.currentVideoId) renderComments(state.currentVideoId);
+      });
+
+      document.getElementById("sort-newest-btn").addEventListener("click", () => {
+        state.commentSort = "newest";
+        document.getElementById("sort-newest-btn").classList.add("active");
+        document.getElementById("sort-top-btn").classList.remove("active");
+        if (state.currentVideoId) renderComments(state.currentVideoId);
+      });
+
+      function renderSuggestions(currentId) {
+        const list = document.getElementById("suggestions-list");
+        const others = state.videos.filter((v) => v.id !== currentId);
+
+        if (others.length === 0) {
+          list.innerHTML = `<div class="text-xs text-[#777777]">No other videos in ${escapeHTML(OWNER)}/${escapeHTML(REPO)}.</div>`;
+          return;
+        }
+
+        list.innerHTML = others
+          .map((v) => {
+            const eng = getVideoEngagement(v.id);
+            return `
+              <div class="suggestion-item flex gap-2 cursor-pointer group" data-vid="${escapeHTML(v.id)}">
+                <div class="relative w-[116px] h-[66px] shrink-0 border border-[#CCCCCC] group-hover:border-[#1C62B9] bg-[#181818] flex items-center justify-center text-white overflow-hidden">
+                  <i class="fas fa-play text-sm text-white/80"></i>
+                  <span class="video-badge">${escapeHTML(v.ext)}</span>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="text-xs font-bold text-[#333333] group-hover:text-[#1C62B9] leading-tight line-clamp-2 mb-0.5">
+                    ${escapeHTML(v.title)}
+                  </div>
+                  <div class="text-[11px] text-[#666666] truncate">${escapeHTML(v.repoPath)}</div>
+                  <div class="text-[11px] text-[#777777]">${Number(eng.views || 0).toLocaleString()} views</div>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+
+        list.querySelectorAll(".suggestion-item").forEach((el) => {
+          el.addEventListener("click", () => {
+            openWatchPage(el.getAttribute("data-vid"));
+          });
+        });
+      }
+
+      // -------------------------------------------------------------------
+      // 7. LOCAL FILE TEST HELPER (<input type="file">)
+      // -------------------------------------------------------------------
+      function handleLocalFileSelection(file) {
+        if (!file) return;
+        const blobUrl = URL.createObjectURL(file);
+        const id = "local_test_" + Date.now();
+        const ext = (file.name.split(".").pop() || "MP4").toUpperCase();
+
+        const localEntry = {
+          id,
+          title: `${titleFromPath(file.name)} (Local File Test)`,
+          author: "@BruhboyOfficial",
+          repoPath: `local/${file.name}`,
+          branch: "local",
+          folderBucket: "Root",
+          ext,
+          sizeBytes: file.size || 0,
+          description: `Local browser file test (${file.name}). Does not modify ${OWNER}/${REPO}.`,
+          urls: { jsdelivr: blobUrl, raw: blobUrl },
+          isLocalTest: true
+        };
+
+        state.videos.unshift(localEntry);
+        showToast(`Loaded local file "${file.name}" into player.`);
+        openWatchPage(id);
+      }
+
+      // -------------------------------------------------------------------
+      // 8. EVENT WIRING & INITIALIZATION
+      // -------------------------------------------------------------------
+      window.addEventListener("load", () => {
+        loadSavedEngagement();
+
+        const branchSelect = document.getElementById("branch-select");
+        const tokenInput = document.getElementById("gh-token-input");
+        const tokenStatus = document.getElementById("token-status-msg");
+
+        branchSelect.value = state.branchPreference;
+        if (state.ghToken) {
+          tokenInput.value = state.ghToken;
+          tokenStatus.textContent = "Personal Access Token saved in localStorage.";
+        }
+
+        branchSelect.addEventListener("change", () => {
+          state.branchPreference = branchSelect.value;
+          saveEngagement();
+          syncFromGitHub(true);
+        });
+
+        document.getElementById("save-token-btn").addEventListener("click", () => {
+          state.ghToken = tokenInput.value.trim();
+          saveEngagement();
+          tokenStatus.textContent = state.ghToken
+            ? "Personal Access Token saved in localStorage."
+            : "Token cleared — using unauthenticated GitHub REST API.";
+          showToast(state.ghToken ? "GitHub PAT saved." : "GitHub PAT cleared.");
+          syncFromGitHub(true);
+        });
+
+        document.getElementById("header-sync-btn").addEventListener("click", () => syncFromGitHub(true));
+        document.getElementById("sidebar-sync-btn").addEventListener("click", () => syncFromGitHub(true));
+        document.getElementById("banner-refresh-btn").addEventListener("click", () => syncFromGitHub(true));
+
+        document.getElementById("logo-home-btn").addEventListener("click", (e) => {
+          e.preventDefault();
+          state.selectedFolderFilter = "All";
+          state.searchQuery = "";
+          document.getElementById("search-input").value = "";
+          document.querySelectorAll(".guide-item").forEach((el) => {
+            el.classList.toggle("active", el.getAttribute("data-filter") === "All");
+          });
+          showHomeView();
+        });
+
+        document.getElementById("nav-browse-btn").addEventListener("click", showHomeView);
+        document.getElementById("back-to-home-btn").addEventListener("click", showHomeView);
+
+        document.querySelectorAll(".guide-item").forEach((item) => {
+          item.addEventListener("click", () => {
+            state.selectedFolderFilter = item.getAttribute("data-filter");
+            document.querySelectorAll(".guide-item").forEach((el) => {
+              el.classList.toggle("active", el === item);
+            });
+            showHomeView();
+          });
+        });
+
+        document.getElementById("search-form").addEventListener("submit", (e) => {
+          e.preventDefault();
+          state.searchQuery = document.getElementById("search-input").value;
+          showHomeView();
+        });
+
+        const localPreviewInput = document.getElementById("local-preview-input");
+        localPreviewInput.addEventListener("change", (e) => {
+          handleLocalFileSelection(e.target.files?.[0]);
+          localPreviewInput.value = "";
+        });
+
+        document.getElementById("nav-test-local-btn").addEventListener("click", () => {
+          localPreviewInput.click();
+        });
+
+        document.getElementById("cdn-jsdelivr-btn").addEventListener("click", () => {
+          state.preferredCdn = "jsdelivr";
+          updateCdnButtons();
+          const v = getVideoById(state.currentVideoId);
+          if (v) applyStreamSource(v, !videoEl.paused);
+        });
+
+        document.getElementById("cdn-raw-btn").addEventListener("click", () => {
+          state.preferredCdn = "raw";
+          updateCdnButtons();
+          const v = getVideoById(state.currentVideoId);
+          if (v) applyStreamSource(v, !videoEl.paused);
+        });
+
+        renderHome();
+        syncFromGitHub(false);
+      });
+    })();
+  </script>
+</body>
+</html>
