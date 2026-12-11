@@ -436,8 +436,18 @@
                 <button type="button" id="save-token-btn" class="yt-btn">Save</button>
               </div>
               <div id="token-status-msg" class="text-[10px] text-[#666666] mt-1">
-                Using unauthenticated GitHub REST API.
+                Using unauthenticated GitHub REST API (no PAT needed).
               </div>
+            </div>
+
+            <!-- Approved GitHub Issues Auto-Discovery Toggle -->
+            <div class="pt-2 border-t border-[#DDDDDD]">
+              <label class="flex items-start gap-1.5 cursor-pointer select-none text-[11px] text-[#333333]">
+                <input type="checkbox" id="sync-issues-chk" checked class="mt-0.5" />
+                <span>
+                  <strong>Auto-discover Community Issue videos</strong> (anyone's GitHub Issue with a <span class="font-mono">user-attachments</span> video link)
+                </span>
+              </label>
             </div>
 
             <!-- Local Preview File Picker -->
@@ -668,203 +678,264 @@
   </div>
 
   <!-- =====================================================================
-       2012 FOOTER WITH REPO & COLLABORATORS LINKS
-       ===================================================================== -->
-  <footer class="max-w-[1180px] mx-auto px-3 sm:px-5 pb-6 pt-1 text-[11px] text-[#666666]">
-    <div class="bg-[#F4F4F4] border border-[#CCCCCC] rounded-[2px] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
-      <div>
-        <strong>BruhTube 2012</strong> • <strong>Bruhboy Studios (@BruhboyOfficial)</strong>
-      </div>
-      <div class="flex flex-wrap items-center gap-3">
-        <a
-          href="https://github.com/BruhboyOfficial/BruhTube"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-[#1C62B9] hover:underline font-bold"
-        >
-          <i class="fab fa-github"></i> GitHub Repository
-        </a>
-        <span class="text-[#CCCCCC]">|</span>
-        <a
-          href="https://github.com/BruhboyOfficial/BruhTube/settings/access"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-[#1C62B9] hover:underline font-bold"
-        >
-          <i class="fas fa-user-plus"></i> Collaborators &amp; Access
-        </a>
-        <span class="text-[#CCCCCC]">|</span>
-        <button type="button" id="footer-collab-btn" class="text-[#1C62B9] hover:underline font-bold bg-transparent border-none p-0 cursor-pointer text-[11px]">
-          Collab Setup Guide
-        </button>
-      </div>
-    </div>
-  </footer>
-
-  <!-- =====================================================================
-       2012 "CREATE" GITHUB CONTENTS API UPLOAD MODAL
+       2012 "CREATE" / UPLOAD MP4 UI MODAL
        ===================================================================== -->
   <div id="create-modal" class="hidden fixed inset-0 z-50 bg-black/65 flex items-center justify-center p-3 overflow-y-auto">
-    <div class="bg-white border border-[#888888] rounded-[3px] w-full max-w-[560px] shadow-2xl overflow-hidden my-auto">
+    <div class="bg-white border border-[#888888] rounded-[3px] w-full max-w-[620px] shadow-2xl overflow-hidden my-auto">
       <!-- Modal Header -->
       <div class="bg-gradient-to-b from-[#F8F8F8] to-[#E2E2E2] border-b border-[#CCCCCC] px-4 py-2.5 flex items-center justify-between">
         <div class="font-bold text-sm text-[#222222] flex items-center gap-2">
-          <i class="fab fa-github text-base text-[#333333]"></i>
-          <span>Create Upload — BruhboyOfficial/BruhTube</span>
+          <i class="fas fa-film text-[#CC181E]"></i>
+          <span>Upload MP4 Video — BruhboyOfficial/BruhTube</span>
         </div>
         <button type="button" id="close-create-modal" class="text-[#555555] hover:text-black bg-transparent border-none text-lg leading-none cursor-pointer font-bold" title="Close">
           &times;
         </button>
       </div>
 
-      <!-- Modal Form -->
-      <form id="create-upload-form" class="p-4 space-y-3 text-xs">
+      <!-- Modal Body -->
+      <div class="p-4 space-y-3.5 text-xs max-h-[85vh] overflow-y-auto">
+        <!-- Top Status Bar -->
         <div class="bg-[#F4F8FD] border border-[#C8DDF5] rounded-[2px] px-3 py-2 text-[11px] text-[#223B59] flex flex-wrap items-center justify-between gap-2">
           <span>
-            Commits via <strong>GitHub Contents API</strong> (<span class="font-mono">PUT /repos/BruhboyOfficial/BruhTube/contents/...</span>)
+            <i class="fas fa-check-circle text-[#069900]"></i> <strong>Open MP4 Uploader:</strong> Select your <span class="font-mono">.mp4</span> below to preview and publish to BruhTube with zero PAT setup.
           </span>
-          <div class="flex items-center gap-2">
-            <a
-              href="https://github.com/BruhboyOfficial/BruhTube"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-[#1C62B9] hover:underline font-bold"
-            >
-              Repo
-            </a>
-            <a
-              href="https://github.com/BruhboyOfficial/BruhTube/settings/access"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-[#1C62B9] hover:underline font-bold"
-            >
-              Collaborators
-            </a>
-            <span id="create-modal-branch-tag" class="bg-[#333333] text-white px-1.5 py-0.5 rounded-[2px] font-mono text-[10px]">
-              main
-            </span>
-          </div>
+          <span id="create-modal-branch-tag" class="bg-[#333333] text-white px-1.5 py-0.5 rounded-[2px] font-mono text-[10px]">
+            main
+          </span>
         </div>
 
-        <!-- Video File Picker -->
-        <div class="border-2 border-dashed border-[#BBBBBB] hover:border-[#4D90FE] bg-[#F9F9F9] rounded-[3px] p-3.5 text-center">
-          <i class="fas fa-film text-2xl text-[#CC181E] mb-1"></i>
-          <div class="font-bold text-[#333333] mb-1">Choose Video File (.mp4, .webm, .ogg, .mov, .m4v) *</div>
+        <!-- ===============================================================
+             STEP 1: CLASSIC 2012 MP4 DROPZONE & LIVE VIDEO PREVIEW
+             =============================================================== -->
+        <div
+          id="mp4-dropzone"
+          class="border-2 border-dashed border-[#BBBBBB] hover:border-[#4D90FE] bg-[#FAFAFA] rounded-[3px] p-4 text-center transition cursor-pointer"
+        >
           <input
             type="file"
-            id="create-file-input"
-            required
+            id="mp4-picker-input"
             accept="video/mp4,video/webm,video/ogg,video/quicktime,video/x-m4v,video/*"
-            class="text-[11px] mx-auto block max-w-full"
+            class="hidden"
           />
-          <div id="create-file-info" class="mt-1.5 text-[11px] font-mono text-[#555555]"></div>
+          <div id="mp4-dropzone-empty">
+            <div class="w-11 h-11 mx-auto mb-2 rounded-[3px] bg-gradient-to-b from-[#FFFFFF] to-[#E5E5E5] border border-[#CCCCCC] flex items-center justify-center shadow-xs">
+              <i class="fas fa-cloud-upload-alt text-xl text-[#CC181E]"></i>
+            </div>
+            <div class="font-bold text-[13px] text-[#222222] mb-0.5">
+              Drag &amp; Drop your MP4 file here, or click to browse
+            </div>
+            <div class="text-[11px] text-[#666666]">
+              Supports <strong>.mp4</strong>, <strong>.webm</strong>, <strong>.mov</strong>, <strong>.m4v</strong> • Instant in-browser preview
+            </div>
+          </div>
+
+          <!-- Selected MP4 Preview Card -->
+          <div id="mp4-selected-preview" class="hidden text-left">
+            <div class="flex flex-col sm:flex-row gap-3 items-start bg-white border border-[#CCCCCC] rounded-[2px] p-2.5">
+              <div class="w-full sm:w-[190px] aspect-video bg-black border border-[#333333] shrink-0 overflow-hidden">
+                <video id="mp4-preview-player" controls muted playsinline class="w-full h-full object-contain bg-black"></video>
+              </div>
+              <div class="flex-1 min-w-0 space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="bg-[#069900] text-white text-[10px] font-bold px-1.5 py-0.5 rounded-[2px] uppercase">MP4 Ready</span>
+                  <button type="button" id="mp4-change-file-btn" class="yt-btn">
+                    <i class="fas fa-exchange-alt"></i> Change File
+                  </button>
+                </div>
+                <div id="mp4-file-name-label" class="font-bold text-xs text-[#222222] truncate font-mono">video.mp4</div>
+                <div id="mp4-file-meta-label" class="text-[11px] text-[#666666]">0.00 MB • video/mp4</div>
+                <div class="text-[10px] text-[#555555]">
+                  Fill in the details below and click either <strong>Publish for Everyone (GitHub Issue)</strong> or <strong>Upload to Repo Folder</strong>.
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <!-- GitHub PAT (Required for PUT commits) -->
-        <div>
-          <div class="flex items-center justify-between gap-2 mb-1">
-            <label for="create-pat-input" class="block font-bold text-[#333333]">
-              GitHub Personal Access Token (PAT with <span class="font-mono">repo</span> or <span class="font-mono">Contents: Read and write</span>) *
-            </label>
-            <button type="button" id="open-collab-from-create-btn" class="text-[11px] text-[#1C62B9] hover:underline font-bold bg-transparent border-none p-0 cursor-pointer">
-              How collab PATs work?
+        <!-- ===============================================================
+             STEP 2: SHARED VIDEO DETAILS (TITLE, CREATOR, DESCRIPTION)
+             =============================================================== -->
+        <div class="bg-white border border-[#CCCCCC] rounded-[2px] p-3 space-y-2.5">
+          <div class="font-bold text-xs text-[#222222] border-b border-[#E5E5E5] pb-1.5">
+            Video Details
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label for="upload-mp4-title" class="block font-bold text-[#333333] mb-1">Video Title *</label>
+              <input
+                type="text"
+                id="upload-mp4-title"
+                placeholder="e.g., ChromeOS vs. Chrome: Hallway Chaos"
+                class="w-full border border-[#CCCCCC] bg-white rounded-[2px] px-2.5 py-1.5 text-xs focus:border-[#4D90FE] outline-none"
+              />
+            </div>
+            <div>
+              <label for="upload-mp4-author" class="block font-bold text-[#333333] mb-1">Creator Handle</label>
+              <input
+                type="text"
+                id="upload-mp4-author"
+                value="@BruhboyOfficial"
+                placeholder="@YourHandle"
+                class="w-full border border-[#CCCCCC] bg-white rounded-[2px] px-2.5 py-1.5 text-xs focus:border-[#4D90FE] outline-none"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="upload-mp4-desc" class="block font-bold text-[#333333] mb-1">Description</label>
+            <textarea
+              id="upload-mp4-desc"
+              rows="2"
+              placeholder="Write a description for your video..."
+              class="w-full border border-[#CCCCCC] bg-white rounded-[2px] p-2 text-xs focus:border-[#4D90FE] outline-none resize-y"
+            ></textarea>
+          </div>
+        </div>
+
+        <!-- ===============================================================
+             STEP 3A: PUBLISH FOR EVERYONE (OPEN GITHUB ISSUE — NO PAT)
+             =============================================================== -->
+        <div class="bg-[#FFFDF0] border border-[#E5D793] rounded-[2px] p-3 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-1">
+            <div class="font-bold text-xs text-[#222222] flex items-center gap-1.5">
+              <span class="bg-[#069900] text-white text-[10px] px-1.5 py-0.5 rounded-[2px]">Everyone</span>
+              <span>Publish MP4 via GitHub Issue (No PAT &amp; No Repo Access Needed)</span>
+            </div>
+          </div>
+          <p class="m-0 text-[11px] text-[#4A4118] leading-relaxed">
+            Anyone with a free GitHub account can publish! Click below, <strong>drag your <span class="font-mono">.mp4</span> file into the GitHub Issue box</strong>, and hit <strong>Submit new issue</strong>—it shows up live on BruhTube right away.
+          </p>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <button type="button" id="mp4-test-in-player-btn" class="yt-btn">
+              <i class="fas fa-play text-[#1C62B9]"></i> Preview in 2012 Watch Page
+            </button>
+            <button type="button" id="opt-b-launch-btn" class="yt-btn-subscribe">
+              <i class="fab fa-github"></i> Publish MP4 via GitHub Issue (No PAT)
             </button>
           </div>
-          <input
-            type="password"
-            id="create-pat-input"
-            required
-            placeholder="ghp_... or github_pat_..."
-            class="w-full border border-[#CCCCCC] rounded-[2px] px-2.5 py-1.5 text-xs font-mono focus:border-[#4D90FE] outline-none"
-          />
-          <div class="text-[10px] text-[#666666] mt-0.5">
-            Collaborators can paste their own PAT here and click <strong>Commit to GitHub</strong> to push directly to <span class="font-mono">BruhboyOfficial/BruhTube</span>.
-          </div>
         </div>
 
-        <!-- Title & Folder Row -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label for="create-title-input" class="block font-bold text-[#333333] mb-1">
-              Video Title <span class="font-normal text-[#777777]">(optional, in videos.json)</span>
+        <!-- ===============================================================
+             STEP 3B: REPO OWNER / COLLABORATORS WEB UPLOADER (NO PAT)
+             =============================================================== -->
+        <details class="bg-[#FAFAFA] border border-[#CCCCCC] rounded-[2px] p-2.5">
+          <summary class="cursor-pointer font-bold text-xs text-[#222222] select-none flex items-center justify-between">
+            <span><i class="fas fa-folder-plus text-[#1C62B9] mr-1"></i> Repo Owner / Collaborators — Upload Directly to <span class="font-mono">videos/</span> Folder (No PAT)</span>
+            <span class="text-[10px] font-normal text-[#666666]">Expand</span>
+          </summary>
+
+          <div class="pt-2.5 mt-2 border-t border-[#E2E2E2] space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="opt-a-folder" class="font-bold text-[#333333]">Target Folder:</label>
+              <select id="opt-a-folder" class="border border-[#CCCCCC] rounded-[2px] px-2 py-1 text-xs bg-white font-mono">
+                <option value="videos">videos/</option>
+                <option value="media">media/</option>
+                <option value="">/ (Repository Root)</option>
+              </select>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[11px] font-bold text-[#444444]">Ready-to-paste <span class="font-mono">videos.json</span> entry:</span>
+                <button type="button" id="opt-a-copy-json-btn" class="text-[11px] text-[#1C62B9] hover:underline font-bold bg-transparent border-none p-0 cursor-pointer">
+                  Copy Snippet
+                </button>
+              </div>
+              <pre id="opt-a-json-preview" class="m-0 bg-[#F0F0F0] border border-[#DDDDDD] rounded-[2px] p-2 text-[10px] font-mono text-[#222222] overflow-x-auto whitespace-pre-wrap"></pre>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span id="opt-a-upload-url-label" class="text-[10px] font-mono text-[#1C62B9] truncate max-w-[260px]">github.com/BruhboyOfficial/BruhTube/upload/main/videos</span>
+              <button type="button" id="opt-a-launch-btn" class="yt-btn-primary">
+                <i class="fas fa-external-link-alt"></i> Open GitHub Web Uploader &amp; Copy Metadata
+              </button>
+            </div>
+          </div>
+        </details>
+
+        <!-- ===============================================================
+             STEP 3C: COLLAPSED OPTIONAL DIRECT IN-PAGE API PUSH WITH PAT
+             =============================================================== -->
+        <details id="opt-c-details" class="bg-[#F4F4F4] border border-[#CCCCCC] rounded-[2px] p-2.5">
+          <summary class="cursor-pointer font-bold text-xs text-[#444444] select-none flex items-center justify-between">
+            <span><i class="fas fa-key text-[#777777] mr-1"></i> Optional: Direct In-Page API Push with PAT</span>
+            <span class="text-[10px] font-normal text-[#777777]">Expand</span>
+          </summary>
+
+          <form id="create-upload-form" class="pt-3 mt-2.5 border-t border-[#DDDDDD] space-y-2.5 text-xs">
+            <div class="text-[11px] text-[#555555]">
+              Advanced: Commit the selected MP4 directly from this page via <span class="font-mono">PUT /repos/BruhboyOfficial/BruhTube/contents/...</span> using a GitHub PAT (<span class="font-mono">repo</span> or <span class="font-mono">Contents: Read and write</span>).
+            </div>
+
+            <div>
+              <label for="create-pat-input" class="block font-bold text-[#333333] mb-1">
+                GitHub Personal Access Token (PAT) *
+              </label>
+              <input
+                type="password"
+                id="create-pat-input"
+                required
+                placeholder="ghp_... or github_pat_..."
+                class="w-full border border-[#CCCCCC] bg-white rounded-[2px] px-2.5 py-1.5 text-xs font-mono focus:border-[#4D90FE] outline-none"
+              />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label for="create-folder-input" class="block font-bold text-[#333333] mb-1">Target Folder</label>
+                <select id="create-folder-input" class="w-full border border-[#CCCCCC] rounded-[2px] px-2 py-1.5 text-xs bg-white font-mono">
+                  <option value="videos/">videos/</option>
+                  <option value="media/">media/</option>
+                  <option value="">/ (Repository Root)</option>
+                </select>
+              </div>
+              <div>
+                <label for="create-filename-input" class="block font-bold text-[#333333] mb-1">Repo Filename</label>
+                <input
+                  type="text"
+                  id="create-filename-input"
+                  placeholder="e.g., hallway-chaos-cut.mp4"
+                  class="w-full border border-[#CCCCCC] bg-white rounded-[2px] px-2.5 py-1.5 text-xs font-mono focus:border-[#4D90FE] outline-none"
+                />
+              </div>
+            </div>
+
+            <div class="text-[10px] text-[#666666]">
+              Target path: <span id="create-target-path-preview" class="font-mono font-bold text-[#1C62B9]">videos/—</span>
+            </div>
+
+            <label class="flex items-start gap-2 cursor-pointer select-none text-[11px]">
+              <input type="checkbox" id="create-update-manifest-chk" checked class="mt-0.5" />
+              <span>Update <span class="font-mono">videos.json</span> manifest with this video entry.</span>
             </label>
-            <input
-              type="text"
-              id="create-title-input"
-              placeholder="Auto-formatted from filename"
-              class="w-full border border-[#CCCCCC] rounded-[2px] px-2.5 py-1.5 text-xs focus:border-[#4D90FE] outline-none"
-            />
-          </div>
 
-          <div>
-            <label for="create-folder-input" class="block font-bold text-[#333333] mb-1">
-              Target Folder in Repo
-            </label>
-            <select id="create-folder-input" class="w-full border border-[#CCCCCC] rounded-[2px] px-2 py-1.5 text-xs bg-white font-mono">
-              <option value="videos/">videos/</option>
-              <option value="media/">media/</option>
-              <option value="">/ (Repository Root)</option>
-            </select>
-          </div>
-        </div>
+            <div id="create-progress-box" class="hidden bg-white border border-[#CCCCCC] rounded-[2px] p-2 text-[11px] font-mono text-[#222222]">
+              <div id="create-progress-text">Preparing upload...</div>
+            </div>
 
-        <!-- Custom Filename Override -->
-        <div>
-          <label for="create-filename-input" class="block font-bold text-[#333333] mb-1">
-            Repo Filename <span class="font-normal text-[#777777]">(optional, defaults to chosen file name)</span>
-          </label>
-          <input
-            type="text"
-            id="create-filename-input"
-            placeholder="e.g., hallway-chaos-cut.mp4"
-            class="w-full border border-[#CCCCCC] rounded-[2px] px-2.5 py-1.5 text-xs font-mono focus:border-[#4D90FE] outline-none"
-          />
-          <div class="text-[10px] text-[#666666] mt-0.5">
-            Target path: <span id="create-target-path-preview" class="font-mono font-bold text-[#1C62B9]">videos/—</span>
-          </div>
-        </div>
+            <div class="flex justify-end">
+              <button type="submit" id="submit-create-btn" class="yt-btn-primary">
+                <i class="fas fa-cloud-upload-alt"></i> Commit MP4 via API (PAT)
+              </button>
+            </div>
+          </form>
+        </details>
 
-        <!-- Description -->
-        <div>
-          <label for="create-desc-input" class="block font-bold text-[#333333] mb-1">
-            Description <span class="font-normal text-[#777777]">(optional, saved in videos.json)</span>
-          </label>
-          <textarea
-            id="create-desc-input"
-            rows="2"
-            placeholder="Describe this video for the manifest..."
-            class="w-full border border-[#CCCCCC] rounded-[2px] p-2 text-xs focus:border-[#4D90FE] outline-none resize-y"
-          ></textarea>
-        </div>
-
-        <!-- Update videos.json Checkbox -->
-        <div class="bg-[#FAFAFA] border border-[#E0E0E0] rounded-[2px] p-2.5">
-          <label class="flex items-start gap-2 cursor-pointer select-none">
-            <input type="checkbox" id="create-update-manifest-chk" checked class="mt-0.5" />
-            <span>
-              <strong>Create or update <span class="font-mono">videos.json</span> manifest</strong> in <span class="font-mono">BruhboyOfficial/BruhTube</span> with this video's title, path, and description.
-            </span>
-          </label>
-        </div>
-
-        <!-- Progress / Status Readout -->
-        <div id="create-progress-box" class="hidden bg-[#F4F4F4] border border-[#CCCCCC] rounded-[2px] p-2.5 text-[11px] font-mono text-[#222222]">
-          <div id="create-progress-text">Preparing upload...</div>
-        </div>
-
-        <!-- Footer Buttons -->
-        <div class="pt-2 border-t border-[#E5E5E5] flex items-center justify-end gap-2">
-          <button type="button" id="cancel-create-btn" class="yt-btn">Cancel</button>
-          <button type="submit" id="submit-create-btn" class="yt-btn-primary">
-            <i class="fas fa-cloud-upload-alt"></i> Commit to GitHub
+        <!-- Modal Footer -->
+        <div class="pt-2 border-t border-[#E5E5E5] flex items-center justify-between gap-2">
+          <button type="button" id="open-collab-from-create-btn" class="yt-btn">
+            <i class="fas fa-users text-[#1C62B9]"></i> Collab &amp; Issue Hosting Guide
           </button>
+          <button type="button" id="cancel-create-btn" class="yt-btn">Close</button>
         </div>
-      </form>
+      </div>
     </div>
   </div>
 
   <!-- =====================================================================
-       2012 "COLLAB" / COLLABORATORS GUIDE & TOKEN MODAL
+       2012 "COLLAB" / COLLABORATORS GUIDE & ISSUE CDN HOSTING MODAL
        ===================================================================== -->
   <div id="collab-modal" class="hidden fixed inset-0 z-50 bg-black/65 flex items-center justify-center p-3 overflow-y-auto">
     <div class="bg-white border border-[#888888] rounded-[3px] w-full max-w-[600px] shadow-2xl overflow-hidden my-auto">
@@ -872,7 +943,7 @@
       <div class="bg-gradient-to-b from-[#F8F8F8] to-[#E2E2E2] border-b border-[#CCCCCC] px-4 py-2.5 flex items-center justify-between">
         <div class="font-bold text-sm text-[#222222] flex items-center gap-2">
           <i class="fas fa-users text-[#1C62B9]"></i>
-          <span>Collaborate on BruhboyOfficial/BruhTube</span>
+          <span>Collaborate on BruhboyOfficial/BruhTube (Zero-PAT Workflows)</span>
         </div>
         <button type="button" id="close-collab-modal" class="text-[#555555] hover:text-black bg-transparent border-none text-lg leading-none cursor-pointer font-bold" title="Close">
           &times;
@@ -880,11 +951,11 @@
       </div>
 
       <!-- Modal Body -->
-      <div class="p-4 space-y-3.5 text-xs text-[#333333]">
+      <div class="p-4 space-y-3.5 text-xs text-[#333333] max-h-[85vh] overflow-y-auto">
         <!-- Direct Links Row -->
         <div class="bg-[#F4F8FD] border border-[#C8DDF5] rounded-[2px] p-3 flex flex-wrap items-center justify-between gap-2">
           <div class="text-[11px] text-[#223B59]">
-            <strong>Quick Links:</strong> Manage team invites, inspect the repo, or post on @BruhboyOfficial's latest community post.
+            <strong>Quick Links:</strong> Manage team invites, inspect Issues, or post on @BruhboyOfficial's latest community post.
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <a
@@ -939,60 +1010,59 @@
               rows="2"
               readonly
               class="flex-1 border border-[#CCCCCC] bg-white rounded-[2px] p-2 text-[11px] text-[#222222] resize-none outline-none"
-            >Want to upload videos or collab on the BruhTube 2012 archive? Check out the repo (BruhboyOfficial/BruhTube) or reach out so we can get your upload/collab set up!</textarea>
+            >Want to upload videos or collab on the BruhTube 2012 archive? Check out the repo (BruhboyOfficial/BruhTube) or submit a video via GitHub Issues—no PAT needed!</textarea>
             <button type="button" id="copy-community-comment-btn" class="yt-btn shrink-0">
               <i class="fas fa-copy"></i> Copy Comment
             </button>
           </div>
         </div>
 
-        <!-- Option 1: Direct Collaborators -->
-        <div class="bg-[#FAFAFA] border border-[#DDDDDD] rounded-[2px] p-3">
-          <div class="font-bold text-xs text-[#222222] mb-1">
-            1. Add Trusted Collaborators (Direct Push &amp; Create Uploads)
+        <!-- Option 1: GitHub Issue CDN Video Attachments (Zero PAT) -->
+        <div class="bg-[#FAFAFA] border border-[#DDDDDD] rounded-[2px] p-3 space-y-1.5">
+          <div class="font-bold text-xs text-[#222222]">
+            1. Community &amp; Collaborator Video Submissions via GitHub Issues (No PAT, No Forking)
           </div>
           <ol class="m-0 pl-4 space-y-1 text-[11px] text-[#444444]">
-            <li>Open <a href="https://github.com/BruhboyOfficial/BruhTube/settings/access" target="_blank" rel="noopener noreferrer" class="text-[#1C62B9] hover:underline font-bold">Repo Settings &rarr; Collaborators</a> and invite your friends' GitHub accounts.</li>
-            <li>Once they accept the invite, each collaborator creates their own GitHub Personal Access Token (PAT) with <strong><span class="font-mono">repo</span></strong> (classic) or <strong>Repository permissions &rarr; Contents: Read and write</strong> (fine-grained).</li>
-            <li>Collaborators click <strong>Create</strong> in BruhTube, pick a video file, paste their own PAT, and commit directly to <span class="font-mono">BruhboyOfficial/BruhTube</span>.</li>
+            <li>Anyone opens <a href="https://github.com/BruhboyOfficial/BruhTube/issues/new" target="_blank" rel="noopener noreferrer" class="text-[#1C62B9] hover:underline font-bold">New Issue on BruhboyOfficial/BruhTube</a> (or uses <strong>Create &rarr; Option B</strong>) and drags an <span class="font-mono">.mp4</span> file directly into the Issue box.</li>
+            <li>GitHub automatically uploads the video to its CDN and inserts a <span class="font-mono">https://github.com/user-attachments/assets/...</span> link.</li>
+            <li><strong>Instant live playback for everyone:</strong> BruhTube's <strong>Auto-discover Community Issue videos</strong> loader picks up any open Issue containing a <span class="font-mono">user-attachments</span> video link immediately! To hide spam, simply delete/close the Issue or add a <span class="font-mono">hidden</span> / <span class="font-mono">spam</span> label.</li>
           </ol>
         </div>
 
-        <!-- Option 2: Fork & Pull Request Workflow -->
-        <div class="bg-[#FAFAFA] border border-[#DDDDDD] rounded-[2px] p-3">
-          <div class="font-bold text-xs text-[#222222] mb-1">
-            2. Community / Non-Collaborator Workflow (Fork &amp; Pull Request)
+        <!-- Option 2: Direct Web Drag-and-Drop for Invited Collaborators -->
+        <div class="bg-[#FAFAFA] border border-[#DDDDDD] rounded-[2px] p-3 space-y-1">
+          <div class="font-bold text-xs text-[#222222]">
+            2. Direct Repo Drag-and-Drop for Trusted Collaborators (No PAT)
           </div>
           <p class="m-0 text-[11px] text-[#444444] leading-relaxed">
-            If you don't want everyone pushing directly to <span class="font-mono">BruhboyOfficial/BruhTube</span>, have contributors <strong>Fork</strong> the repository on GitHub, add their video file or <span class="font-mono">videos.json</span> entry on their fork, and open a <strong>Pull Request (PR)</strong> for you to review and merge.
+            Invite friends in <a href="https://github.com/BruhboyOfficial/BruhTube/settings/access" target="_blank" rel="noopener noreferrer" class="text-[#1C62B9] hover:underline font-bold">Repo Settings &rarr; Collaborators</a>. Once accepted, they use <strong>Create &rarr; Option A</strong> to copy the <span class="font-mono">videos.json</span> snippet and drag-and-drop their <span class="font-mono">.mp4</span> straight onto GitHub's web uploader using their normal browser login.
           </p>
         </div>
 
-        <!-- Collaborator Token Quick-Save Box -->
-        <div class="bg-[#F4F4F4] border border-[#CCCCCC] rounded-[2px] p-3">
-          <label for="collab-modal-pat-input" class="block font-bold text-xs text-[#222222] mb-1">
-            Collaborator / Your GitHub PAT (<span class="font-mono">repo</span> or <span class="font-mono">Contents: Read and write</span>)
-          </label>
-          <div class="flex gap-2">
-            <input
-              type="password"
-              id="collab-modal-pat-input"
-              placeholder="ghp_... or github_pat_..."
-              class="flex-1 border border-[#CCCCCC] bg-white rounded-[2px] px-2.5 py-1.5 text-xs font-mono focus:border-[#4D90FE] outline-none"
-            />
-            <button type="button" id="collab-save-pat-btn" class="yt-btn">
-              <i class="fas fa-save"></i> Save Token
-            </button>
+        <!-- Optional Token Quick-Save Box -->
+        <details class="bg-[#F4F4F4] border border-[#CCCCCC] rounded-[2px] p-2.5">
+          <summary class="cursor-pointer font-bold text-[11px] text-[#444444] select-none">
+            Optional: Save GitHub PAT (only needed for higher API rate limits or Option C)
+          </summary>
+          <div class="pt-2 mt-2 border-t border-[#DDDDDD]">
+            <div class="flex gap-2">
+              <input
+                type="password"
+                id="collab-modal-pat-input"
+                placeholder="ghp_... or github_pat_..."
+                class="flex-1 border border-[#CCCCCC] bg-white rounded-[2px] px-2.5 py-1.5 text-xs font-mono focus:border-[#4D90FE] outline-none"
+              />
+              <button type="button" id="collab-save-pat-btn" class="yt-btn">
+                <i class="fas fa-save"></i> Save Token
+              </button>
+            </div>
           </div>
-          <div class="text-[10px] text-[#666666] mt-1">
-            Saved locally in this browser's <span class="font-mono">localStorage</span> and synced with the <strong>Create</strong> modal.
-          </div>
-        </div>
+        </details>
 
         <!-- Modal Footer -->
         <div class="pt-2 border-t border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2">
           <button type="button" id="collab-open-create-btn" class="yt-btn-primary">
-            <i class="fas fa-plus-circle"></i> Open Create Upload Modal
+            <i class="fas fa-plus-circle"></i> Open Zero-PAT Create Menu
           </button>
           <button type="button" id="done-collab-btn" class="yt-btn">Close</button>
         </div>
@@ -1023,6 +1093,7 @@
         branchPreference: "auto",
         activeBranch: "main",
         ghToken: "",
+        syncIssues: true,
         selectedFolderFilter: "All",
         searchQuery: "",
         videos: [],
@@ -1044,6 +1115,9 @@
           state.subscribers = Number(parsed.subscribers) || 1042;
           state.branchPreference = parsed.branchPreference || "auto";
           state.ghToken = parsed.ghToken || "";
+          if (typeof parsed.syncIssues === "boolean") {
+            state.syncIssues = parsed.syncIssues;
+          }
           if (parsed.engagementByVideoId && typeof parsed.engagementByVideoId === "object") {
             state.engagementByVideoId = parsed.engagementByVideoId;
           }
@@ -1061,6 +1135,7 @@
               subscribers: state.subscribers,
               branchPreference: state.branchPreference,
               ghToken: state.ghToken,
+              syncIssues: state.syncIssues,
               engagementByVideoId: state.engagementByVideoId
             })
           );
@@ -1150,6 +1225,36 @@
           return { jsdelivr: trimmed, raw: trimmed };
         }
         return buildCdnUrls(trimmed, branch);
+      }
+
+      function copyTextToClipboard(text, successMsg, fallbackMsg) {
+        const temp = document.createElement("textarea");
+        temp.value = String(text || "");
+        temp.style.position = "fixed";
+        temp.style.left = "-9999px";
+        document.body.appendChild(temp);
+        temp.focus();
+        temp.select();
+        temp.setSelectionRange(0, temp.value.length);
+        try {
+          const ok = document.execCommand("copy");
+          if (ok && successMsg) {
+            showToast(successMsg);
+          } else if (!ok && fallbackMsg) {
+            showToast(fallbackMsg);
+          }
+        } catch (_) {
+          if (fallbackMsg) showToast(fallbackMsg);
+        }
+        document.body.removeChild(temp);
+      }
+
+      function getTodayFormatted() {
+        return new Date().toLocaleDateString("en-US", {
+          month: "short",
+          day: "numeric",
+          year: "numeric"
+        });
       }
 
       function getGitHubHeaders() {
@@ -1395,28 +1500,98 @@
             .filter((item) => item && (item.url || item.path || item.file || item.src))
             .map((item, index) => {
               const rawRef = String(item.url || item.path || item.file || item.src).trim();
-              const cleanPath = rawRef.replace(/^\/+/, "");
+              const isExternalUrl = /^https?:\/\//i.test(rawRef);
+              const cleanPath = isExternalUrl ? rawRef : rawRef.replace(/^\/+/, "");
               const urls = resolveUrlAgainstRepo(rawRef, branch);
               const id = item.id
                 ? String(item.id)
-                : `manifest_${cleanPath.replace(/[^a-zA-Z0-9_-]/g, "_") || index}`;
+                : `manifest_${cleanPath.replace(/[^a-zA-Z0-9_-]/g, "_").slice(0, 64) || index}`;
+
+              const urlWithoutQuery = cleanPath.split("?")[0];
+              const extMatch = urlWithoutQuery.match(/\.([a-z0-9]{2,5})$/i);
+              const extLabel = extMatch ? extMatch[1].toUpperCase() : "VIDEO";
 
               return {
                 id,
-                title: item.title ? String(item.title) : titleFromPath(cleanPath),
+                title: item.title ? String(item.title) : titleFromPath(urlWithoutQuery),
                 author: item.author ? String(item.author) : "@BruhboyOfficial",
-                repoPath: cleanPath,
+                repoPath: isExternalUrl ? "videos.json (CDN URL)" : cleanPath,
                 branch,
-                folderBucket: folderBucketFromPath(cleanPath),
-                ext: (cleanPath.split(".").pop() || "MP4").toUpperCase(),
+                folderBucket: isExternalUrl ? "Root" : folderBucketFromPath(cleanPath),
+                ext: extLabel,
                 sizeBytes: Number(item.size) || 0,
                 description:
                   item.description ||
-                  `Loaded from ${OWNER}/${REPO} (${branch}/${cleanPath}) via videos.json.`,
+                  (isExternalUrl
+                    ? `Loaded from ${OWNER}/${REPO}/videos.json (${rawRef}).`
+                    : `Loaded from ${OWNER}/${REPO} (${branch}/${cleanPath}) via videos.json.`),
                 urls,
                 isLocalTest: false
               };
             });
+        } catch (_) {
+          return [];
+        }
+      }
+
+      async function fetchApprovedIssueVideos() {
+        if (!state.syncIssues) return [];
+        try {
+          const res = await fetch(
+            `${API_ROOT}/issues?state=all&per_page=40`,
+            { headers: getGitHubHeaders() }
+          );
+          if (!res.ok) return [];
+          const issues = await res.json();
+          if (!Array.isArray(issues)) return [];
+
+          const results = [];
+          const assetRegex = /https:\/\/github\.com\/user-attachments\/assets\/[a-zA-Z0-9-]+/gi;
+          const directVideoRegex = /https?:\/\/[^\s)"'<>]+\.(?:mp4|webm|ogg|mov|m4v)(?:\?[^\s)"'<>]*)?/gi;
+
+          for (const issue of issues) {
+            if (!issue || issue.pull_request) continue;
+            const labels = Array.isArray(issue.labels)
+              ? issue.labels.map((l) => String(l?.name || "").toLowerCase())
+              : [];
+            const isHiddenOrSpam =
+              labels.includes("hidden") ||
+              labels.includes("spam") ||
+              labels.includes("rejected");
+
+            if (isHiddenOrSpam) continue;
+
+            const bodyText = String(issue.body || "");
+            const assetMatches = bodyText.match(assetRegex) || [];
+            const directMatches = bodyText.match(directVideoRegex) || [];
+            const mediaUrl = assetMatches[0] || directMatches[0];
+            if (!mediaUrl) continue;
+
+            const cleanTitle = String(issue.title || `Issue #${issue.number}`)
+              .replace(/^\[Video Submission\]\s*/i, "")
+              .trim();
+            const submitter = issue.user?.login ? `@${issue.user.login}` : "@BruhboyOfficial";
+            const isApproved = labels.includes("approved");
+
+            results.push({
+              id: `issue_${issue.number}`,
+              title: cleanTitle || `Community Submission #${issue.number}`,
+              author: submitter,
+              repoPath: `issues/#${issue.number}${isApproved ? " (Approved)" : " (Community)"}`,
+              branch: "community",
+              folderBucket: "Root",
+              ext: isApproved ? "APPROVED" : "COMMUNITY",
+              sizeBytes: 0,
+              description:
+                bodyText
+                  .replace(mediaUrl, "")
+                  .replace(/<!--[\s\S]*?-->/g, "")
+                  .trim() || `Submitted by ${submitter} via GitHub Issue #${issue.number} on ${OWNER}/${REPO}.`,
+              urls: { jsdelivr: mediaUrl, raw: mediaUrl },
+              isLocalTest: false
+            });
+          }
+          return results;
         } catch (_) {
           return [];
         }
@@ -1435,8 +1610,11 @@
           state.activeBranch = branch;
           document.getElementById("active-branch-badge").textContent = branch;
 
-          const blobs = await fetchRepoTreeEntries(branch);
-          const manifestVideos = await fetchManifestIfPresent(branch);
+          const [blobs, manifestVideos, issueVideos] = await Promise.all([
+            fetchRepoTreeEntries(branch),
+            fetchManifestIfPresent(branch),
+            fetchApprovedIssueVideos()
+          ]);
           const videoBlobs = blobs.filter((blob) => hasVideoExt(blob.path));
 
           const discovered = [...manifestVideos];
@@ -1473,6 +1651,15 @@
               urls,
               isLocalTest: false
             });
+          });
+
+          issueVideos.forEach((iv) => {
+            if (seenKeys.has(iv.id.toLowerCase()) || seenKeys.has(iv.urls.raw.toLowerCase())) {
+              return;
+            }
+            seenKeys.add(iv.id.toLowerCase());
+            seenKeys.add(iv.urls.raw.toLowerCase());
+            discovered.push(iv);
           });
 
           const localTestVideos = state.videos.filter((v) => v.isLocalTest);
@@ -1998,12 +2185,20 @@
         const branchSelect = document.getElementById("branch-select");
         const tokenInput = document.getElementById("gh-token-input");
         const tokenStatus = document.getElementById("token-status-msg");
+        const syncIssuesChk = document.getElementById("sync-issues-chk");
 
         branchSelect.value = state.branchPreference;
+        syncIssuesChk.checked = state.syncIssues;
         if (state.ghToken) {
           tokenInput.value = state.ghToken;
           tokenStatus.textContent = "Personal Access Token saved in localStorage.";
         }
+
+        syncIssuesChk.addEventListener("change", () => {
+          state.syncIssues = syncIssuesChk.checked;
+          saveEngagement();
+          syncFromGitHub(true);
+        });
 
         branchSelect.addEventListener("change", () => {
           state.branchPreference = branchSelect.value;
@@ -2066,25 +2261,211 @@
         });
 
         // ---------------------------------------------------------------
-        // 8B. "CREATE" MODAL WIRING & GITHUB CONTENTS API UPLOAD HANDLER
+        // 8B. UNIFIED UPLOAD MP4 UI MODAL WIRING (ZERO-PAT + OPTIONAL API)
         // ---------------------------------------------------------------
         const createModal = document.getElementById("create-modal");
+        const mp4Dropzone = document.getElementById("mp4-dropzone");
+        const mp4PickerInput = document.getElementById("mp4-picker-input");
+        const mp4DropzoneEmpty = document.getElementById("mp4-dropzone-empty");
+        const mp4SelectedPreview = document.getElementById("mp4-selected-preview");
+        const mp4PreviewPlayer = document.getElementById("mp4-preview-player");
+        const mp4FileNameLabel = document.getElementById("mp4-file-name-label");
+        const mp4FileMetaLabel = document.getElementById("mp4-file-meta-label");
+
+        const uploadMp4TitleInput = document.getElementById("upload-mp4-title");
+        const uploadMp4AuthorInput = document.getElementById("upload-mp4-author");
+        const uploadMp4DescInput = document.getElementById("upload-mp4-desc");
+        const optAFolderSelect = document.getElementById("opt-a-folder");
+        const optAJsonPreview = document.getElementById("opt-a-json-preview");
+        const optAUploadUrlLabel = document.getElementById("opt-a-upload-url-label");
+
         const createForm = document.getElementById("create-upload-form");
-        const createFileInput = document.getElementById("create-file-input");
         const createPatInput = document.getElementById("create-pat-input");
-        const createTitleInput = document.getElementById("create-title-input");
         const createFolderInput = document.getElementById("create-folder-input");
         const createFilenameInput = document.getElementById("create-filename-input");
-        const createDescInput = document.getElementById("create-desc-input");
         const createManifestChk = document.getElementById("create-update-manifest-chk");
         const createProgressBox = document.getElementById("create-progress-box");
         const createProgressText = document.getElementById("create-progress-text");
         const submitCreateBtn = document.getElementById("submit-create-btn");
 
+        let selectedMp4File = null;
+        let selectedMp4BlobUrl = null;
+
+        function getActiveTargetBranch() {
+          return state.branchPreference && state.branchPreference !== "auto"
+            ? state.branchPreference
+            : state.activeBranch || "main";
+        }
+
+        function setSelectedMp4File(file) {
+          if (!file) return;
+          if (!hasVideoExt(file.name) && !(file.type || "").startsWith("video/")) {
+            showToast("Please select a valid video file (.mp4, .webm, .mov, .m4v).");
+            return;
+          }
+
+          selectedMp4File = file;
+          if (selectedMp4BlobUrl) {
+            URL.revokeObjectURL(selectedMp4BlobUrl);
+          }
+          selectedMp4BlobUrl = URL.createObjectURL(file);
+
+          const sizeMb = (file.size / (1024 * 1024)).toFixed(2);
+          mp4FileNameLabel.textContent = file.name;
+          mp4FileMetaLabel.textContent = `${sizeMb} MB • ${file.type || "video/mp4"}`;
+          mp4PreviewPlayer.src = selectedMp4BlobUrl;
+          mp4PreviewPlayer.load();
+
+          mp4DropzoneEmpty.classList.add("hidden");
+          mp4SelectedPreview.classList.remove("hidden");
+
+          if (!uploadMp4TitleInput.value.trim()) {
+            uploadMp4TitleInput.value = titleFromPath(file.name);
+          }
+          if (!createFilenameInput.value.trim()) {
+            createFilenameInput.value = file.name.replace(/\s+/g, "-");
+          }
+
+          refreshOptionAPreview();
+          refreshCreatePathPreview();
+        }
+
+        mp4Dropzone.addEventListener("click", (e) => {
+          if (e.target.closest("#mp4-change-file-btn") || e.target.closest("video")) return;
+          mp4PickerInput.click();
+        });
+
+        document.getElementById("mp4-change-file-btn").addEventListener("click", (e) => {
+          e.stopPropagation();
+          mp4PickerInput.click();
+        });
+
+        mp4PickerInput.addEventListener("change", () => {
+          if (mp4PickerInput.files?.[0]) {
+            setSelectedMp4File(mp4PickerInput.files[0]);
+          }
+        });
+
+        mp4Dropzone.addEventListener("dragover", (e) => {
+          e.preventDefault();
+          mp4Dropzone.classList.add("border-[#4D90FE]", "bg-[#F4F8FD]");
+        });
+
+        mp4Dropzone.addEventListener("dragleave", () => {
+          mp4Dropzone.classList.remove("border-[#4D90FE]", "bg-[#F4F8FD]");
+        });
+
+        mp4Dropzone.addEventListener("drop", (e) => {
+          e.preventDefault();
+          mp4Dropzone.classList.remove("border-[#4D90FE]", "bg-[#F4F8FD]");
+          const dropped = e.dataTransfer?.files?.[0];
+          if (dropped) {
+            setSelectedMp4File(dropped);
+          }
+        });
+
+        document.getElementById("mp4-test-in-player-btn").addEventListener("click", () => {
+          if (!selectedMp4File) {
+            showToast("Select an MP4 file above first to preview it in the 2012 player.");
+            mp4PickerInput.click();
+            return;
+          }
+          const fileToPreview = selectedMp4File;
+          closeCreateModal();
+          handleLocalFileSelection(fileToPreview);
+        });
+
+        function buildOptionAMetadata() {
+          const branch = getActiveTargetBranch();
+          const folder = String(optAFolderSelect.value || "").replace(/^\/+|\/+$/g, "");
+          const rawFileName = selectedMp4File ? selectedMp4File.name.replace(/\s+/g, "-") : "my-video.mp4";
+          const relativePath = folder ? `${folder}/${rawFileName}` : rawFileName;
+          const title =
+            uploadMp4TitleInput.value.trim() ||
+            (selectedMp4File ? titleFromPath(selectedMp4File.name) : "My Video Title");
+          const author = uploadMp4AuthorInput.value.trim() || "@BruhboyOfficial";
+          const description =
+            uploadMp4DescInput.value.trim() || `Uploaded to ${OWNER}/${REPO} by ${author}.`;
+
+          const entry = {
+            title,
+            url: relativePath,
+            author,
+            date: getTodayFormatted(),
+            description
+          };
+
+          const uploadUrl = folder
+            ? `https://github.com/${OWNER}/${REPO}/upload/${encodeURIComponent(branch)}/${folder}`
+            : `https://github.com/${OWNER}/${REPO}/upload/${encodeURIComponent(branch)}`;
+
+          return {
+            entry,
+            snippet: JSON.stringify(entry, null, 2),
+            uploadUrl
+          };
+        }
+
+        function refreshOptionAPreview() {
+          const { snippet, uploadUrl } = buildOptionAMetadata();
+          optAJsonPreview.textContent = snippet;
+          optAUploadUrlLabel.textContent = uploadUrl.replace(/^https?:\/\//, "");
+        }
+
+        uploadMp4TitleInput.addEventListener("input", refreshOptionAPreview);
+        uploadMp4AuthorInput.addEventListener("input", refreshOptionAPreview);
+        uploadMp4DescInput.addEventListener("input", refreshOptionAPreview);
+        optAFolderSelect.addEventListener("change", refreshOptionAPreview);
+
+        document.getElementById("opt-a-copy-json-btn").addEventListener("click", () => {
+          const { snippet } = buildOptionAMetadata();
+          copyTextToClipboard(
+            snippet,
+            "videos.json entry copied to clipboard!",
+            "Could not auto-copy — select the snippet manually."
+          );
+        });
+
+        document.getElementById("opt-a-launch-btn").addEventListener("click", () => {
+          const { snippet, uploadUrl } = buildOptionAMetadata();
+          copyTextToClipboard(
+            snippet,
+            "Copied videos.json metadata & opening GitHub Web Uploader!"
+          );
+          window.open(uploadUrl, "_blank", "noopener,noreferrer");
+        });
+
+        document.getElementById("opt-b-launch-btn").addEventListener("click", () => {
+          const rawTitle =
+            uploadMp4TitleInput.value.trim() ||
+            (selectedMp4File ? titleFromPath(selectedMp4File.name) : "New Community Video");
+          const handle = uploadMp4AuthorInput.value.trim() || "@AnonymousCreator";
+          const desc = uploadMp4DescInput.value.trim() || "(Add video description here)";
+          const fileHint = selectedMp4File ? selectedMp4File.name : "your .mp4 file";
+
+          const issueTitle = `[Video Submission] ${rawTitle}`;
+          const issueBody = [
+            `### BruhTube 2012 Video Submission`,
+            `- **Title:** ${rawTitle}`,
+            `- **Creator Handle:** ${handle}`,
+            `- **Submitted:** ${getTodayFormatted()}`,
+            ``,
+            `### Description`,
+            desc,
+            ``,
+            `### Video Attachment (Drag & Drop ${fileHint} below)`,
+            `<!-- Drag and drop ${fileHint} right below this line so GitHub generates a https://github.com/user-attachments/assets/... link, then click "Submit new issue"! -->`,
+            ``
+          ].join("\n");
+
+          const issueUrl = `https://github.com/${OWNER}/${REPO}/issues/new?title=${encodeURIComponent(issueTitle)}&body=${encodeURIComponent(issueBody)}`;
+          showToast(`Opening GitHub Issue — drag & drop ${fileHint} into the description box!`);
+          window.open(issueUrl, "_blank", "noopener,noreferrer");
+        });
+
         function computeTargetRepoPath() {
           const folder = String(createFolderInput.value || "").replace(/^\/+/, "");
-          const chosenFile = createFileInput.files?.[0];
-          const rawName = (createFilenameInput.value || chosenFile?.name || "").trim();
+          const rawName = (createFilenameInput.value || selectedMp4File?.name || "").trim();
           if (!rawName) {
             return folder ? `${folder}—` : "—";
           }
@@ -2098,20 +2479,19 @@
         }
 
         function openCreateModal() {
-          const targetBranch =
-            state.branchPreference && state.branchPreference !== "auto"
-              ? state.branchPreference
-              : state.activeBranch || "main";
+          const targetBranch = getActiveTargetBranch();
           document.getElementById("create-modal-branch-tag").textContent = targetBranch;
           if (state.ghToken && !createPatInput.value) {
             createPatInput.value = state.ghToken;
           }
           createProgressBox.classList.add("hidden");
+          refreshOptionAPreview();
           refreshCreatePathPreview();
           createModal.classList.remove("hidden");
         }
 
         function closeCreateModal() {
+          mp4PreviewPlayer.pause();
           createModal.classList.add("hidden");
         }
 
@@ -2157,7 +2537,7 @@
 
         document.getElementById("header-collab-btn").addEventListener("click", openCollabModal);
         document.getElementById("toolbar-collab-btn").addEventListener("click", openCollabModal);
-        document.getElementById("footer-collab-btn").addEventListener("click", openCollabModal);
+        document.getElementById("footer-collab-btn")?.addEventListener("click", openCollabModal);
         document.getElementById("close-collab-modal").addEventListener("click", closeCollabModal);
         document.getElementById("done-collab-btn").addEventListener("click", closeCollabModal);
 
@@ -2196,34 +2576,16 @@
           }
         });
 
-        createFileInput.addEventListener("change", () => {
-          const file = createFileInput.files?.[0];
-          const infoEl = document.getElementById("create-file-info");
-          if (file) {
-            const sizeMb = (file.size / (1024 * 1024)).toFixed(2);
-            infoEl.textContent = `${file.name} (${sizeMb} MB)`;
-            if (!createFilenameInput.value.trim()) {
-              createFilenameInput.value = file.name.replace(/\s+/g, "-");
-            }
-            if (!createTitleInput.value.trim()) {
-              createTitleInput.value = titleFromPath(file.name);
-            }
-          } else {
-            infoEl.textContent = "";
-          }
-          refreshCreatePathPreview();
-        });
-
         createFolderInput.addEventListener("change", refreshCreatePathPreview);
         createFilenameInput.addEventListener("input", refreshCreatePathPreview);
 
         createForm.addEventListener("submit", async (e) => {
           e.preventDefault();
-          const file = createFileInput.files?.[0];
+          const file = selectedMp4File;
           const pat = createPatInput.value.trim();
 
           if (!file) {
-            showToast("Please select a video file to upload.");
+            showToast("Please select an MP4 file in the dropzone above first.");
             return;
           }
           if (!pat) {
@@ -2268,10 +2630,11 @@
               sha: existingBlob?.sha || null
             });
 
-            const customTitle = createTitleInput.value.trim() || titleFromPath(targetPath);
+            const customTitle = uploadMp4TitleInput.value.trim() || titleFromPath(targetPath);
+            const customAuthor = uploadMp4AuthorInput.value.trim() || "@BruhboyOfficial";
             const customDesc =
-              createDescInput.value.trim() ||
-              `Uploaded to ${OWNER}/${REPO} (${branch}/${targetPath}) via BruhTube 2012 Create.`;
+              uploadMp4DescInput.value.trim() ||
+              `Uploaded to ${OWNER}/${REPO} (${branch}/${targetPath}) by ${customAuthor}.`;
 
             if (createManifestChk.checked) {
               createProgressText.textContent = `Updating videos.json manifest on ${branch}...`;
@@ -2281,6 +2644,7 @@
                 entry: {
                   title: customTitle,
                   url: targetPath,
+                  author: customAuthor,
                   description: customDesc
                 }
               });
@@ -2289,8 +2653,11 @@
             createProgressText.textContent = `Commit complete! Refreshing repository list...`;
             showToast(`Uploaded "${targetPath}" to ${OWNER}/${REPO}!`);
 
+            selectedMp4File = null;
+            mp4PickerInput.value = "";
+            mp4SelectedPreview.classList.add("hidden");
+            mp4DropzoneEmpty.classList.remove("hidden");
             createForm.reset();
-            document.getElementById("create-file-info").textContent = "";
             refreshCreatePathPreview();
             closeCreateModal();
 
