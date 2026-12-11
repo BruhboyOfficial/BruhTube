@@ -3,6 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#CC181E" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="BruhTube" />
+  <link id="pwa-favicon-link" rel="icon" type="image/png" href="" />
+  <link id="pwa-apple-icon-link" rel="apple-touch-icon" href="" />
+  <link id="pwa-manifest-link" rel="manifest" href="" />
   <title>BruhTube - BruhboyOfficial/BruhTube (2012 Classic)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
@@ -1070,6 +1077,88 @@
     </div>
   </div>
 
+  <!-- =====================================================================
+       2012 BRUHTUBE CANVAS ADVERTISEMENT MAKER & SAVE TO DEVICE MODAL
+       ===================================================================== -->
+  <div id="ad-maker-modal" class="hidden fixed inset-0 z-50 bg-black/65 flex items-center justify-center p-3 overflow-y-auto">
+    <div class="bg-white border border-[#888888] rounded-[3px] w-full max-w-[680px] shadow-2xl overflow-hidden my-auto">
+      <!-- Modal Header -->
+      <div class="bg-gradient-to-b from-[#F8F8F8] to-[#E2E2E2] border-b border-[#CCCCCC] px-4 py-2.5 flex items-center justify-between">
+        <div class="font-bold text-sm text-[#222222] flex items-center gap-2">
+          <i class="fas fa-bullhorn text-[#CC181E]"></i>
+          <span>BruhTube 2012 Canvas Ad Generator — Save to Device</span>
+        </div>
+        <button type="button" id="close-ad-maker-modal" class="text-[#555555] hover:text-black bg-transparent border-none text-lg leading-none cursor-pointer font-bold" title="Close">
+          &times;
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-4 space-y-3.5 text-xs max-h-[85vh] overflow-y-auto">
+        <!-- Live Canvas Ad Stage -->
+        <div class="bg-[#181818] border border-[#333333] rounded-[2px] p-2.5">
+          <div class="w-full aspect-[16/9] bg-[#111111] overflow-hidden border border-[#2A2A2A]">
+            <canvas id="bruhtube-ad-canvas" class="w-full h-full block"></canvas>
+          </div>
+          <div class="mt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-[#CCCCCC]">
+            <span>Canvas Export: 1280 &times; 720 PNG (BruhboyOfficial/BruhTube)</span>
+            <button type="button" id="save-ad-device-btn" class="yt-btn-primary">
+              <i class="fas fa-download"></i> Save Ad to Device (.png)
+            </button>
+          </div>
+        </div>
+
+        <!-- Ad Customization Controls -->
+        <div class="bg-[#FAFAFA] border border-[#CCCCCC] rounded-[2px] p-3 space-y-2.5">
+          <div class="font-bold text-xs text-[#222222] border-b border-[#E2E2E2] pb-1.5">
+            Customize Advertisement Copy &amp; Style
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label for="ad-headline-input" class="block font-bold text-[#333333] mb-1">Main Headline</label>
+              <input
+                type="text"
+                id="ad-headline-input"
+                maxlength="64"
+                value="WATCH & UPLOAD ON BRUHTUBE"
+                class="w-full border border-[#CCCCCC] bg-white rounded-[2px] px-2.5 py-1.5 text-xs focus:border-[#4D90FE] outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="ad-style-select" class="block font-bold text-[#333333] mb-1">2012 Backdrop Theme</label>
+              <select id="ad-style-select" class="w-full border border-[#CCCCCC] bg-white rounded-[2px] px-2 py-1.5 text-xs font-mono">
+                <option value="crimson">Crimson Studio (2012 Classic)</option>
+                <option value="cosmic">Cosmic Panda Dark Theater</option>
+                <option value="aero">Frutiger Aero Blue</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="ad-tagline-input" class="block font-bold text-[#333333] mb-1">Sub-Tagline / Call to Action</label>
+            <input
+              type="text"
+              id="ad-tagline-input"
+              maxlength="96"
+              value="BruhboyOfficial/BruhTube • Zero-PAT MP4 Uploads &amp; Community Collabs"
+              class="w-full border border-[#CCCCCC] bg-white rounded-[2px] px-2.5 py-1.5 text-xs focus:border-[#4D90FE] outline-none"
+            />
+          </div>
+        </div>
+
+        <!-- Modal Footer -->
+        <div class="pt-2 border-t border-[#E5E5E5] flex items-center justify-between gap-2">
+          <button type="button" id="redraw-ad-btn" class="yt-btn">
+            <i class="fas fa-rotate"></i> Redraw Canvas
+          </button>
+          <button type="button" id="close-ad-maker-footer-btn" class="yt-btn">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- TOAST MESSAGE BOX (Replaces alert()) -->
   <div id="toast-box"></div>
 
@@ -1088,6 +1177,83 @@
       const API_ROOT = `https://api.github.com/repos/${OWNER}/${REPO}`;
       const STORAGE_KEY = "bruhtube_2012_repo_portal_v1";
       const VIDEO_EXTENSIONS = [".mp4", ".webm", ".ogg", ".mov", ".m4v"];
+
+      // Render a crisp 2012 BruhTube PWA icon PNG onto an offscreen canvas and attach manifest/icon links
+      function setupPwaLogoAndManifest() {
+        try {
+          const drawPwaIconDataUrl = (size) => {
+            const c = document.createElement("canvas");
+            c.width = size;
+            c.height = size;
+            const g = c.getContext("2d");
+            if (!g) return "";
+
+            const pad = Math.round(size * 0.06);
+            const r = Math.round(size * 0.2);
+            const grad = g.createLinearGradient(0, pad, 0, size - pad);
+            grad.addColorStop(0, "#EE2822");
+            grad.addColorStop(1, "#A80A06");
+
+            g.fillStyle = grad;
+            g.beginPath();
+            g.roundRect(pad, pad, size - pad * 2, size - pad * 2, r);
+            g.fill();
+
+            // Subtle glossy top highlight
+            g.fillStyle = "rgba(255, 255, 255, 0.22)";
+            g.beginPath();
+            g.roundRect(pad + 2, pad + 2, size - (pad + 2) * 2, (size - pad * 2) * 0.44, Math.max(4, r - 3));
+            g.fill();
+
+            // Classic white play triangle
+            const cx = size * 0.52;
+            const cy = size * 0.5;
+            const triH = size * 0.34;
+            const triW = size * 0.3;
+            g.fillStyle = "#FFFFFF";
+            g.beginPath();
+            g.moveTo(cx - triW * 0.42, cy - triH * 0.5);
+            g.lineTo(cx + triW * 0.58, cy);
+            g.lineTo(cx - triW * 0.42, cy + triH * 0.5);
+            g.closePath();
+            g.fill();
+
+            return c.toDataURL("image/png");
+          };
+
+          const icon192 = drawPwaIconDataUrl(192);
+          const icon512 = drawPwaIconDataUrl(512);
+
+          if (icon192) {
+            const fav = document.getElementById("pwa-favicon-link");
+            const appleIcon = document.getElementById("pwa-apple-icon-link");
+            if (fav) fav.href = icon192;
+            if (appleIcon) appleIcon.href = icon192;
+          }
+
+          const manifestObj = {
+            name: "BruhTube - BruhboyOfficial/BruhTube",
+            short_name: "BruhTube",
+            start_url: ".",
+            display: "standalone",
+            background_color: "#EBEBEB",
+            theme_color: "#CC181E",
+            icons: [
+              ...(icon192 ? [{ src: icon192, sizes: "192x192", type: "image/png", purpose: "any maskable" }] : []),
+              ...(icon512 ? [{ src: icon512, sizes: "512x512", type: "image/png", purpose: "any maskable" }] : [])
+            ]
+          };
+
+          const manifestLink = document.getElementById("pwa-manifest-link");
+          if (manifestLink) {
+            manifestLink.href = `data:application/manifest+json;charset=utf-8,${encodeURIComponent(JSON.stringify(manifestObj))}`;
+          }
+        } catch (err) {
+          console.warn("Unable to generate PWA icon/manifest:", err);
+        }
+      }
+
+      setupPwaLogoAndManifest();
 
       const state = {
         branchPreference: "auto",
