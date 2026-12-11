@@ -306,6 +306,9 @@
         <button type="button" id="header-collab-btn" class="yt-btn" title="How to let others collaborate on BruhboyOfficial/BruhTube">
           <i class="fas fa-users text-[#1C62B9]"></i> Collab
         </button>
+        <button type="button" id="header-guidelines-btn" class="yt-btn" title="Read bruhtube_community_guidelines.md from repo root">
+          <i class="fas fa-scroll text-[#069900]"></i> Guidelines
+        </button>
         <a
           href="http://www.youtube.com/@BruhboyOfficial/posts"
           target="_blank"
@@ -510,12 +513,15 @@
                 <i class="fas fa-plus text-[#CC181E]"></i> Create Upload
               </button>
               <button type="button" id="toolbar-collab-btn" class="yt-btn">
-                <i class="fas fa-users text-[#1C62B9]"></i> Collab Guide
-              </button>
-            </div>
-          </div>
+            <i class="fas fa-users text-[#1C62B9]"></i> Collab Guide
+          </button>
+          <button type="button" id="toolbar-guidelines-btn" class="yt-btn">
+            <i class="fas fa-scroll text-[#069900]"></i> Community Guidelines
+          </button>
+        </div>
+      </div>
 
-          <!-- Dynamic Repo Video Grid OR Honest 0-Video Empty State -->
+      <!-- Dynamic Repo Video Grid OR Honest 0-Video Empty State -->
           <div id="video-grid-container"></div>
 
         </main>
@@ -1159,6 +1165,58 @@
     </div>
   </div>
 
+  <!-- =====================================================================
+       2012 COMMUNITY GUIDELINES VIEWER (bruhtube_community_guidelines.md)
+       ===================================================================== -->
+  <div id="guidelines-modal" class="hidden fixed inset-0 z-50 bg-black/65 flex items-center justify-center p-3 overflow-y-auto">
+    <div class="bg-white border border-[#888888] rounded-[3px] w-full max-w-[680px] shadow-2xl overflow-hidden my-auto">
+      <!-- Modal Header -->
+      <div class="bg-gradient-to-b from-[#F8F8F8] to-[#E2E2E2] border-b border-[#CCCCCC] px-4 py-2.5 flex items-center justify-between gap-2">
+        <div class="font-bold text-sm text-[#222222] flex items-center gap-2 min-w-0">
+          <i class="fas fa-scroll text-[#069900]"></i>
+          <span class="truncate">BruhTube Community Guidelines (<span class="font-mono text-xs">bruhtube_community_guidelines.md</span>)</span>
+        </div>
+        <button type="button" id="close-guidelines-modal" class="text-[#555555] hover:text-black bg-transparent border-none text-lg leading-none cursor-pointer font-bold" title="Close">
+          &times;
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-4 space-y-3 text-xs text-[#333333] max-h-[82vh] overflow-y-auto">
+        <div class="bg-[#F4F8FD] border border-[#C8DDF5] rounded-[2px] px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#223B59]">
+          <span id="guidelines-source-status">Loading <span class="font-mono">bruhtube_community_guidelines.md</span> from repo root...</span>
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="reload-guidelines-btn" class="yt-btn">
+              <i class="fas fa-sync-alt"></i> Reload .md
+            </button>
+            <a
+              id="guidelines-raw-link"
+              href="https://github.com/BruhboyOfficial/BruhTube/blob/main/bruhtube_community_guidelines.md"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="yt-btn no-underline"
+            >
+              <i class="fab fa-github"></i> View in Root
+            </a>
+          </div>
+        </div>
+
+        <div id="guidelines-rendered-content" class="bg-[#FAFAFA] border border-[#DDDDDD] rounded-[2px] p-3.5 space-y-2.5 leading-relaxed">
+          Loading guidelines...
+        </div>
+
+        <div class="pt-2 border-t border-[#E5E5E5] flex items-center justify-between gap-2">
+          <button type="button" id="copy-guidelines-md-btn" class="yt-btn">
+            <i class="fas fa-copy"></i> Copy Markdown
+          </button>
+          <button type="button" id="close-guidelines-footer-btn" class="yt-btn-primary">
+            Got It
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- TOAST MESSAGE BOX (Replaces alert()) -->
   <div id="toast-box"></div>
 
@@ -1421,6 +1479,170 @@
           day: "numeric",
           year: "numeric"
         });
+      }
+
+      const GUIDELINES_FILENAME = "bruhtube_community_guidelines.md";
+      const FALLBACK_GUIDELINES_MD = `# BruhTube Community Guidelines (BruhboyOfficial/BruhTube)
+
+Welcome to **BruhTube**! This space is built for **BruhboyOfficial** and the community to share videos, OS animations, tech builds, gaming clips, and creative projects—without heavy-handed automated false positives.
+
+## 1. What’s Welcome on BruhTube
+* **Original & Fan Creations:** Skits, parodies, animations, edits, and creative experiments.
+* **Tech, OS & Hardware:** Builds, retro/modern OS showcases, tutorials, repairs, and benchmarks.
+* **Gaming & Community Clips:** Gameplay, speedruns, parkour, lobbies, and community collabs.
+* **Context & Disclaimers:** If a video features edgy humor, fictional chaos, or dramatic parody, include clear context or a disclaimer so viewers know it’s in good fun.
+
+## 2. What’s Not Allowed
+1. **Illegal Content or Severe Harm:** Anything depicting or promoting illegal acts, self-harm, extreme violence, or exploitation.
+2. **Harassment, Doxxing & Hate:** Targeting individuals or groups with abuse, threats, slurs, or private personal info.
+3. **NSFW / Explicit Content:** Pornography, non-consensual explicit media, or gratuitous gore.
+4. **Malware, Scams & Broken/Spam Links:** Viruses, phishing links, fake giveaways, mass spam uploads, or misleading/malicious files.
+5. **Clear Copyright Theft:** Re-uploading someone else’s full work without permission or fair-use context.
+
+## 3. Fair Moderation & No False-Positive Bot Chaos
+* **Human Review Over Auto-Bots:** We don’t want harmless parody, tech experiments, or creative clips wiped out by overzealous automated filters.
+* **Issue & Repo Moderation:** Moderators can approve uploads or mark spam/rule-breaking GitHub Issues with \`hidden\` or \`spam\` (or close/remove them).
+
+## 4. Collaborator & Upload Etiquette
+* **Keep Filenames & Titles Clean:** Use clear titles and readable filenames (like \`hallway-chaos-cut.mp4\`).
+* **Respect Repo Limits:** Keep video files reasonable in size so they load smoothly for viewers.
+* **Be Cool in Comments:** Disagree with ideas or edits, not people.`;
+
+      let currentGuidelinesMarkdown = FALLBACK_GUIDELINES_MD;
+
+      // Convert basic Markdown (headings, bullet/numbered lists, bold, code, horizontal rules) into safe HTML
+      function renderMarkdownToSafeHTML(mdText) {
+        const lines = String(mdText || "").replace(/\r\n/g, "\n").split("\n");
+        const htmlParts = [];
+        let inUl = false;
+        let inOl = false;
+
+        const closeLists = () => {
+          if (inUl) {
+            htmlParts.push("</ul>");
+            inUl = false;
+          }
+          if (inOl) {
+            htmlParts.push("</ol>");
+            inOl = false;
+          }
+        };
+
+        const formatInline = (raw) => {
+          let s = escapeHTML(raw);
+          s = s.replace(/`([^`]+)`/g, '<code class="bg-[#EFEFEF] border border-[#DDDDDD] px-1 py-0.5 rounded-[2px] text-[11px] font-mono">$1</code>');
+          s = s.replace(/\*\*([^*]+)\*\*/g, '<strong class="font-bold text-[#222222]">$1</strong>');
+          return s;
+        };
+
+        for (const rawLine of lines) {
+          const line = rawLine.trim();
+          if (!line) {
+            closeLists();
+            continue;
+          }
+          if (/^---+$/.test(line)) {
+            closeLists();
+            htmlParts.push('<hr class="border-0 border-t border-[#E0E0E0] my-2" />');
+            continue;
+          }
+          if (line.startsWith("# ")) {
+            closeLists();
+            htmlParts.push(`<h2 class="text-[16px] font-bold text-[#222222] m-0 pb-1.5 border-b border-[#E2E2E2]">${formatInline(line.slice(2))}</h2>`);
+            continue;
+          }
+          if (line.startsWith("## ")) {
+            closeLists();
+            htmlParts.push(`<h3 class="text-[13px] font-bold text-[#1C62B9] m-0 pt-1">${formatInline(line.slice(3))}</h3>`);
+            continue;
+          }
+          if (line.startsWith("### ")) {
+            closeLists();
+            htmlParts.push(`<h4 class="text-xs font-bold text-[#222222] m-0">${formatInline(line.slice(4))}</h4>`);
+            continue;
+          }
+          if (/^[-*]\s+/.test(line)) {
+            if (inOl) {
+              htmlParts.push("</ol>");
+              inOl = false;
+            }
+            if (!inUl) {
+              htmlParts.push('<ul class="m-0 pl-5 list-disc space-y-1 text-xs text-[#333333]">');
+              inUl = true;
+            }
+            htmlParts.push(`<li>${formatInline(line.replace(/^[-*]\s+/, ""))}</li>`);
+            continue;
+          }
+          if (/^\d+\.\s+/.test(line)) {
+            if (inUl) {
+              htmlParts.push("</ul>");
+              inUl = false;
+            }
+            if (!inOl) {
+              htmlParts.push('<ol class="m-0 pl-5 list-decimal space-y-1 text-xs text-[#333333]">');
+              inOl = true;
+            }
+            htmlParts.push(`<li>${formatInline(line.replace(/^\d+\.\s+/, ""))}</li>`);
+            continue;
+          }
+
+          closeLists();
+          htmlParts.push(`<p class="m-0 text-xs text-[#333333]">${formatInline(line)}</p>`);
+        }
+
+        closeLists();
+        return htmlParts.join("\n");
+      }
+
+      // Fetch bruhtube_community_guidelines.md from the repository root branch
+      async function loadRootGuidelinesMarkdown(showNotify = false) {
+        const branch = getActiveTargetBranch();
+        const statusEl = document.getElementById("guidelines-source-status");
+        const contentEl = document.getElementById("guidelines-rendered-content");
+        const rawLinkEl = document.getElementById("guidelines-raw-link");
+
+        if (rawLinkEl) {
+          rawLinkEl.href = `https://github.com/${OWNER}/${REPO}/blob/${encodeURIComponent(branch)}/${GUIDELINES_FILENAME}`;
+        }
+
+        const rawUrl = `https://raw.githubusercontent.com/${OWNER}/${REPO}/${encodeURIComponent(branch)}/${GUIDELINES_FILENAME}?t=${Date.now()}`;
+        try {
+          const res = await fetch(rawUrl);
+          if (!res.ok) {
+            throw new Error(`HTTP ${res.status}`);
+          }
+          const mdText = await res.text();
+          if (!mdText || !mdText.trim()) {
+            throw new Error("Empty markdown file");
+          }
+          currentGuidelinesMarkdown = mdText;
+          if (statusEl) {
+            statusEl.innerHTML = `Loaded from repo root: <strong class="font-mono">${escapeHTML(OWNER)}/${escapeHTML(REPO)}/${escapeHTML(GUIDELINES_FILENAME)}</strong> (<span class="font-mono">${escapeHTML(branch)}</span>)`;
+          }
+          if (contentEl) {
+            contentEl.innerHTML = renderMarkdownToSafeHTML(currentGuidelinesMarkdown);
+          }
+          if (showNotify) {
+            showToast(`Loaded ${GUIDELINES_FILENAME} from repo root.`);
+          }
+        } catch (_) {
+          currentGuidelinesMarkdown = FALLBACK_GUIDELINES_MD;
+          if (statusEl) {
+            statusEl.innerHTML = `<span class="font-mono">${escapeHTML(GUIDELINES_FILENAME)}</span> not found at root of <span class="font-mono">${escapeHTML(branch)}</span> yet — showing default guidelines.`;
+          }
+          if (contentEl) {
+            contentEl.innerHTML = renderMarkdownToSafeHTML(currentGuidelinesMarkdown);
+          }
+          if (showNotify) {
+            showToast(`Using default guidelines (${GUIDELINES_FILENAME} not yet in root).`);
+          }
+        }
+      }
+
+      function getActiveTargetBranch() {
+        return state.branchPreference && state.branchPreference !== "auto"
+          ? state.branchPreference
+          : state.activeBranch || "main";
       }
 
       function getGitHubHeaders() {
@@ -2457,12 +2679,6 @@
         let selectedMp4File = null;
         let selectedMp4BlobUrl = null;
 
-        function getActiveTargetBranch() {
-          return state.branchPreference && state.branchPreference !== "auto"
-            ? state.branchPreference
-            : state.activeBranch || "main";
-        }
-
         function setSelectedMp4File(file) {
           if (!file) return;
           if (!hasVideoExt(file.name) && !(file.type || "").startsWith("video/")) {
@@ -2706,6 +2922,31 @@
         document.getElementById("footer-collab-btn")?.addEventListener("click", openCollabModal);
         document.getElementById("close-collab-modal").addEventListener("click", closeCollabModal);
         document.getElementById("done-collab-btn").addEventListener("click", closeCollabModal);
+
+        // ---------------------------------------------------------------
+        // 8D. COMMUNITY GUIDELINES MODAL (bruhtube_community_guidelines.md)
+        // ---------------------------------------------------------------
+        const guidelinesModal = document.getElementById("guidelines-modal");
+        function openGuidelinesModal() {
+          guidelinesModal.classList.remove("hidden");
+          loadRootGuidelinesMarkdown(false);
+        }
+        function closeGuidelinesModal() {
+          guidelinesModal.classList.add("hidden");
+        }
+
+        document.getElementById("header-guidelines-btn").addEventListener("click", openGuidelinesModal);
+        document.getElementById("toolbar-guidelines-btn").addEventListener("click", openGuidelinesModal);
+        document.getElementById("close-guidelines-modal").addEventListener("click", closeGuidelinesModal);
+        document.getElementById("close-guidelines-footer-btn").addEventListener("click", closeGuidelinesModal);
+        document.getElementById("reload-guidelines-btn").addEventListener("click", () => loadRootGuidelinesMarkdown(true));
+        document.getElementById("copy-guidelines-md-btn").addEventListener("click", () => {
+          copyTextToClipboard(
+            currentGuidelinesMarkdown,
+            `Copied ${GUIDELINES_FILENAME} markdown to clipboard!`,
+            "Could not auto-copy guidelines markdown."
+          );
+        });
 
         document.getElementById("open-collab-from-create-btn").addEventListener("click", () => {
           closeCreateModal();
