@@ -21,6 +21,7 @@ Because **BruhTube** is hosted on public GitHub infrastructure and shared with t
 3. **NSFW / Explicit Content:** Pornography, non-consensual explicit media, or gratuitous gore.
 4. **Malware, Scams & Broken/Spam Links:** Viruses, phishing links, fake giveaways, mass spam uploads, or misleading/malicious files.
 5. **Clear Copyright Theft:** Re-uploading someone else’s full work without permission or fair-use context, or trying to sneak copyrighted files into the repo.
+6. **Brainrot:** Please keep our platform clear of brainrot so people can enjoy BruhTube without brainrot.
 
 ---
 
